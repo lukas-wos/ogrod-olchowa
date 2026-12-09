@@ -24,7 +24,7 @@ h1,h2{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;t
 </style>
 <header class="band head"><div class="wrap">
 <h1>Ogród przy domu na działce 530/34</h1>
-<p>Koncepcja nasadzeń na prawdziwym obrysie działki (ok. 50,5 × 13,5 m) i budynku z ewidencji. Obracaj scenę myszką lub palcem, przybliżaj kółkiem, kliknij roślinę, żeby zobaczyć, co to jest.</p>
+<p>Propozycja zagospodarowania ogrodu do omówienia, na rzeczywistym obrysie działki (ok. 50,5 × 13,5 m), budynku i przyłączy. Obracaj scenę myszką lub palcem, przybliżaj kółkiem, kliknij roślinę lub przewód, żeby zobaczyć opis.</p>
 </div></header>
 
 <style>
@@ -49,13 +49,15 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 <div class="card" id="info" aria-live="polite">
 <h2>Kliknij roślinę</h2>
 <p class="lat">albo pozycję w legendzie poniżej</p>
-<p>Każde drzewo, krzew, żywopłot i rabata ma opis: co to za gatunek i dlaczego stoi w tym miejscu.</p>
+<p>Każde drzewo, krzew, żywopłot, rabata i przyłącze ma opis: co to jest i dlaczego znajduje się w tym miejscu.</p>
 </div>
 <div class="card">
 <div class="btns">
 <button id="v3d" aria-pressed="true">Widok 3D</button>
 <button id="vtop" aria-pressed="false">Z góry</button>
+<button id="vfr" aria-pressed="false">Front i przyłącza</button>
 <button id="vlab" aria-pressed="true">Podpisy</button>
+<button id="vnet" aria-pressed="true">Przyłącza</button>
 </div>
 <p class="small" style="margin:.8em 0 0">Słońce ustawione jak w letnie popołudnie (od południowego zachodu). Strzałka N pokazuje północ: działka jest obrócona o ok. 12° względem osi północ–południe.</p>
 </div>
@@ -75,7 +77,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 <section class="band legend"><div class="wrap">
 <h2 class="t">Rozplanowanie według stref</h2>
 <div class="zones" id="zones"></div>
-<p class="small" style="margin-top:1.4em">To przykładowa koncepcja: gatunki są dobrane do klimatu Podkarpacia (strefa 6b) i do nasłonecznienia stref, ale nie znam gleby ani Twoich upodobań. Granice i budynek pochodzą z ewidencji gruntów i budynków powiatu łańcuckiego, a wysokość domu i dachu jest przyjęta orientacyjnie. Odległość drzew od granicy warto sprawdzić z sąsiadem; prawo nie podaje minimum dla nasadzeń, ale gałęzie przechodzące na sąsiednią działkę można kazać przyciąć.</p>
+<p class="small" style="margin-top:1.4em">Projekt koncepcyjny – gatunki dobrane do klimatu Podkarpacia (strefa 6b) i do nasłonecznienia poszczególnych stref; dobór odmian do uzgodnienia. Granice działki i obrys budynku według ewidencji gruntów i budynków, przebieg sieci według mapy uzbrojenia terenu (GESUT); wysokość domu i dachu orientacyjna. Drzewa posadzono co najmniej 2 m od przewodów, a żywopłot ma przerwę nad przyłączem gazu. Przed sadzeniem drzew i innymi pracami ziemnymi przebieg sieci należy wytyczyć w terenie.</p>
 </div></section>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -87,8 +89,8 @@ dom:{n:'Dom – połowa bliźniaka',l:'budynek mieszkalny, dz. 530/34',d:'Obrys 
 domN:{n:'Druga połowa bliźniaka',l:'dz. 530/43 (nr 94)',d:'Sąsiednia połowa budynku – pokazana dla kontekstu.',c:'#e2ddd2',z:'Zabudowa'},
 dach:{n:'Dach',l:'kształt orientacyjny',d:'Dach czterospadowy przyjęty poglądowo.',c:'#8a4a36',z:'Zabudowa'},
 podjazd:{n:'Podjazd i dojście',l:'kostka betonowa, szara',d:'Ok. 3,3 m szerokości od drogi 6044 do frontu domu.',c:'#a9a8a3',z:'Ogród frontowy'},
-grabN:{n:'Niski żywopłot z grabu',l:'Carpinus betulus',d:'Formowany na ok. 1,1 m wzdłuż drogi. Oddziela front od ulicy, ale nie zasłania domu; zimą trzyma suche brązowe liście.',c:'#3f7a35',z:'Ogród frontowy'},
-swida:{n:'Świdośliwa Lamarcka',l:'Amelanchier lamarckii',d:'Małe drzewo (4–6 m) od strony drogi: białe kwiaty w kwietniu, jadalne owoce w czerwcu i pomarańczowoczerwona jesień.',c:'#c8622e',z:'Ogród frontowy'},
+grabN:{n:'Niski żywopłot z grabu',l:'Carpinus betulus',d:'Formowany na ok. 1,1 m wzdłuż drogi, ok. 1,2 m od kabla energetycznego biegnącego przy granicy. Nad przyłączem gazu zostawiona przerwa (furtka/przejście). Oddziela front od ulicy, ale nie zasłania domu.',c:'#3f7a35',z:'Ogród frontowy'},
+swida:{n:'Świdośliwa Lamarcka',l:'Amelanchier lamarckii',d:'Małe drzewo (4–6 m) w północno-wschodnim narożniku frontu, ponad 2 m od wodociągu i gazu. Białe kwiaty w kwietniu, jadalne owoce w czerwcu i pomarańczowoczerwona jesień.',c:'#c8622e',z:'Ogród frontowy'},
 rozpl:{n:'Rozplenica japońska',l:'Pennisetum alopecuroides „Hameln”',d:'Niska trawa ozdobna (ok. 50 cm) przy wejściu; puszyste kłosy od sierpnia, ładna też zimą.',c:'#c9b77a',z:'Ogród frontowy'},
 lawF:{n:'Lawenda wąskolistna',l:'Lavandula angustifolia',d:'Słoneczna rabata przy podjeździe (wschodnia ekspozycja, przedpołudniowe słońce). Pachnie przy wejściu.',c:'#8a73c9',z:'Ogród frontowy'},
 sciezka:{n:'Ścieżka z płyt',l:'płyty 60 × 60 cm w trawie',d:'Przejście północną stroną domu z frontu do ogrodu za domem.',c:'#bdb6a8',z:'Pas cienia (północ)'},
@@ -109,7 +111,11 @@ grzadki:{n:'Podwyższone grządki warzywne',l:'3 skrzynie 1,2 × 3 m',d:'Na warz
 jablon:{n:'Jabłoń',l:'Malus domestica, podkładka półkarłowa',d:'Np. „Szampion” i „Antonówka” dla zapylenia; dorasta do ok. 3–4 m.',c:'#4f8f3a',z:'Warzywnik i sad'},
 grusza:{n:'Grusza „Konferencja”',l:'Pyrus communis',d:'Smaczna, odporna odmiana; na podkładce półkarłowej ok. 4 m.',c:'#5f9a44',z:'Warzywnik i sad'},
 sliwa:{n:'Śliwa „Węgierka Dąbrowicka”',l:'Prunus domestica',d:'Samopylna, dobra na powidła; w rogu działki.',c:'#4b7f3c',z:'Warzywnik i sad'},
-szopa:{n:'Domek narzędziowy i kompostownik',l:'ok. 2 × 2,5 m',d:'Schowany w zachodnim rogu, za drzewami owocowymi.',c:'#7d6a58',z:'Warzywnik i sad'}
+szopa:{n:'Domek narzędziowy i kompostownik',l:'ok. 2 × 2,5 m',d:'Schowany w zachodnim rogu, za drzewami owocowymi.',c:'#7d6a58',z:'Warzywnik i sad'},
+woda:{n:'Przyłącze wodociągowe',l:'wo32, wg mapy uzbrojenia terenu',d:'Biegnie przez ogród frontowy ok. 4,7 m od granicy z drogą, do domu wchodzi we wschodnią ścianę ok. 1,4 m od ściany dzielącej. Nie sadzić drzew bliżej niż ok. 2 m.',c:'#1f6fd1',z:'Przyłącza'},
+gaz:{n:'Przyłącze gazowe',l:'gs25, wg mapy uzbrojenia terenu',d:'Wychodzi przy północnej ścianie domu i biegnie ok. 0,9 m od niej na wschód, do gazociągu w drodze. Nad nim tylko ścieżka, trawnik i niskie byliny.',c:'#e0a800',z:'Przyłącza'},
+prad:{n:'Kabel elektroenergetyczny',l:'sieć niskiego napięcia, wg mapy uzbrojenia terenu',d:'Biegnie wzdłuż granicy z drogą, ok. 0,5 m w głąb działki. Żywopłot posadzony ok. 1,2 m od kabla.',c:'#d0342c',z:'Przyłącza'},
+zk:{n:'Złącze kablowe',l:'szafka elektryczna przy granicy',d:'Przy granicy z drogą, naprzeciw ściany dzielącej bliźniak. Dostęp do szafki pozostaje wolny.',c:'#d0342c',z:'Przyłącza'}
 };
 const fig=document.getElementById('fig'),info=document.getElementById('info');
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -151,9 +157,9 @@ function bush(w,v,r,k,sy=.8){const m=new T.Mesh(new T.IcosahedronGeometry(r,1),M
 let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 function bed(w1,v1,w2,v2,n,r,k,cone){const soil=flat([[w1,v1],[w2,v1],[w2,v2],[w1,v2]],new T.MeshLambertMaterial({color:'#6e5440'}),0.02);soil.receiveShadow=true;scene.add(soil);for(let i=0;i<n;i++){const w=w1+(w2-w1)*rnd(),v=v1+(v2-v1)*rnd();const g=cone?new T.ConeGeometry(r,r*2.4,6):new T.IcosahedronGeometry(r,0);const m=new T.Mesh(g,M(k));m.position.copy(V(w,v,cone?r*1.2:r*.7));add(m,k);}counts[k]=(counts[k]||0)+n;}
 rect(0,0.3,7.95,3.6,'podjazd',0.02);rect(6.2,3.6,9.6,4.8,'podjazd',0.021);counts.podjazd=1;
-hedge(0.6,4.4,0.6,13.1,1.1,0.6,'grabN');
-tree(3.6,10.4,5,1.9,'swida');
-bed(1.2,5.2,4.2,7.8,14,.32,'lawF');
+hedge(1.7,4.4,1.7,8.3,1.1,0.6,'grabN');hedge(1.7,9.8,1.7,13.1,1.1,0.6,'grabN');counts.grabN=1;
+tree(7.2,11.7,4.6,1.6,'swida');
+bed(2.4,5.2,4.1,7.8,12,.32,'lawF');
 for(const [w,v] of [[6.6,6],[7.6,7.4],[8.6,5.6],[6.4,7.7],[8.7,7.6]])bush(w,v,.45,'rozpl',1.1);
 for(let w=10.2;w<23.5;w+=1.15){const m=new T.Mesh(new T.BoxGeometry(.6,.05,.6),M('sciezka'));m.position.copy(V(w,9.3,.03));add(m,'sciezka');}counts.sciezka=1;
 for(const w of [11,13.6,16.2,18.8])bush(w,12.4,.75,'annab');
@@ -168,22 +174,31 @@ for(const v of [2.1,4.4,6.7])rect(39.4,v,42.4,v+1.2,'grzadki',0,.42);counts.grza
 tree(45.6,3.8,3.8,1.8,'jablon');tree(45.4,9.2,3.8,1.8,'jablon');tree(49.4,6.6,4.2,1.9,'grusza');tree(48.9,11.4,3.9,1.7,'sliwa');
 const shed=rect(48.3,1.3,50.6,3.4,'szopa',0,2.2);counts.szopa=1;
 const sr=new T.Mesh(new T.ConeGeometry(1.75,.9,4),M('dach'));sr.geometry.rotateY(Math.PI/4);sr.scale.set(1,1,.92);sr.position.copy(V(49.45,2.35,2.65));add(sr,'szopa');
+const nets=[];
+function net(k,pts,col,r){const curvePts=pts.map(([w,v])=>V(w,v,0.12));const path=new T.CurvePath();for(let i=0;i<curvePts.length-1;i++)path.add(new T.LineCurve3(curvePts[i],curvePts[i+1]));const g=new T.TubeGeometry(path,curvePts.length*24,r||0.09,8,false);const m=new T.Mesh(g,new T.MeshBasicMaterial({color:col}));m.userData.k=k;pick.push(m);scene.add(m);nets.push(m);}
+net('woda',[[4.68,-2.9],[4.68,15.02],[-6,15.02]],'#1f6fd1');net('woda',[[4.68,1.37],[7.93,1.37]],'#1f6fd1');net('woda',[[4.68,-1.0],[7.95,-1.0]],'#7fa9e0',0.06);
+net('gaz',[[10.2,8.1],[10.2,9.04],[-8,9.04]],'#e0a800');
+net('prad',[[0.55,16.5],[0.55,-1.0],[-5,-1.0]],'#d0342c');
+{const zk=new T.Mesh(new T.BoxGeometry(0.4,1.1,0.9),new T.MeshLambertMaterial({color:'#d9d6cf'}));zk.position.copy(V(0.35,1.0,0.55));zk.userData.k='zk';zk.castShadow=true;pick.push(zk);scene.add(zk);nets.push(zk);counts.zk=1;
+const vp=new T.Mesh(new T.CylinderGeometry(0.12,0.12,0.25,12),new T.MeshBasicMaterial({color:'#1f6fd1'}));vp.position.copy(V(5.3,1.37,0.15));vp.userData.k='woda';pick.push(vp);scene.add(vp);nets.push(vp);}
+counts.woda=1;counts.gaz=1;counts.prad=1;
 function label(txt,w,v,y,s=1){const c=document.createElement('canvas');const x=c.getContext('2d');x.font='600 44px Manrope, sans-serif';const tw=x.measureText(txt).width;c.width=tw+40;c.height=72;x.font='600 44px Manrope, sans-serif';x.fillStyle='rgba(255,255,255,.88)';x.beginPath();x.roundRect?x.roundRect(0,0,c.width,72,18):x.rect(0,0,c.width,72);x.fill();x.fillStyle='#1d2a1f';x.textBaseline='middle';x.fillText(txt,20,38);const sp=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),depthTest:false}));sp.scale.set(c.width/72*1.6*s,1.6*s,1);sp.position.copy(V(w,v,y));sp.renderOrder=9;scene.add(sp);return sp;}
 const labels=[label('Ogród frontowy',4,2,4.5),label('Pas cienia',15.5,11,3.2),label('Taras',24.5,4,2.6),label('Trawnik',33,4.5,2.2),label('Warzywnik',41,5.3,2.4),label('Sad',47.5,8,6),label('Droga 6044',-2.7,-6,1.6),label('Dz. 530/43 (sąsiad)',33,-7,1.6),label('Dz. 530/34',33,16,1.6)];
 const nd=[0.201,0.98];const n0=V(57,10,.1),n1=V(57+nd[0]*6,10+nd[1]*6,.1);
 const ar=new T.ArrowHelper(n1.clone().sub(n0).normalize(),n0,6,'#c25a34',1.6,1);scene.add(ar);labels.push(label('N',57+nd[0]*7.8,10+nd[1]*7.8,.9,.9));
 let hl=null;
 function show(k){const p=C[k];if(!p)return;info.innerHTML='<h2>'+esc(p.n)+'</h2><p class="lat">'+esc(p.l)+'</p><p>'+esc(p.d)+'</p><p class="small">Strefa: '+esc(p.z)+'</p>';
-if(hl&&mats[hl])mats[hl].emissive.set('#000');hl=k;if(mats[k])mats[k].emissive.set('#5a3a10');}
+if(hl&&mats[hl])mats[hl].emissive.set('#000');hl=k;if(mats[k]&&mats[k].emissive)mats[k].emissive.set('#5a3a10');}
 const ray=new T.Raycaster(),mp=new T.Vector2();let down=null;
 function hit(e){const r=ren.domElement.getBoundingClientRect();mp.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mp,cam);const h=ray.intersectObjects(pick,false)[0];return h&&h.object.userData.k;}
 ren.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];});
 ren.domElement.addEventListener('pointerup',e=>{if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<6){const k=hit(e);if(k)show(k);}down=null;});
 ren.domElement.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')ren.domElement.style.cursor=hit(e)?'pointer':'grab';});
 const ctr=V(27,3.5);
-function view(top){if(top){cam.position.set(ctr.x,78,ctr.z+0.01);}else{cam.position.copy(V(30,-38,50));}ctl.target.copy(ctr);ctl.update();
-document.getElementById('v3d').setAttribute('aria-pressed',!top);document.getElementById('vtop').setAttribute('aria-pressed',top);}
-document.getElementById('v3d').onclick=()=>view(false);document.getElementById('vtop').onclick=()=>view(true);
+function view(top){if(top==='fr'){cam.position.copy(V(-13,-9,17));ctl.target.copy(V(6,6));}else{if(top){cam.position.set(ctr.x,78,ctr.z+0.01);}else{cam.position.copy(V(30,-38,50));}ctl.target.copy(ctr);}ctl.update();
+document.getElementById('v3d').setAttribute('aria-pressed',!top);document.getElementById('vtop').setAttribute('aria-pressed',top===true);document.getElementById('vfr').setAttribute('aria-pressed',top==='fr');}
+document.getElementById('v3d').onclick=()=>view(false);document.getElementById('vtop').onclick=()=>view(true);document.getElementById('vfr').onclick=()=>view('fr');
+const nb2=document.getElementById('vnet');nb2.onclick=()=>{const on=nb2.getAttribute('aria-pressed')!=='true';nb2.setAttribute('aria-pressed',on);nets.forEach(n=>n.visible=on);};
 const lb=document.getElementById('vlab');lb.onclick=()=>{const on=lb.getAttribute('aria-pressed')!=='true';lb.setAttribute('aria-pressed',on);labels.forEach(l=>l.visible=on);};
 view(false);
 function size(){const w=fig.clientWidth,h=fig.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
@@ -192,7 +207,7 @@ ren.setAnimationLoop(()=>{ctl.update();ren.render(scene,cam);});
 window._show=show;
 }
 const zones={};Object.entries(C).forEach(([k,p])=>{if(p.z==='Zabudowa'||k==='dach')return;(zones[p.z]=zones[p.z]||[]).push(k);});
-const unit=k=>['podjazd','sciezka','taras','grabN','grab'].includes(k)?'':(['lawF','funkia','lawenda','jezowka','szalwia'].includes(k)?'rabata':'szt.');
+const unit=k=>['podjazd','sciezka','taras','grabN','grab','woda','gaz','prad','zk'].includes(k)?'':(['lawF','funkia','lawenda','jezowka','szalwia'].includes(k)?'rabata':'szt.');
 document.getElementById('zones').innerHTML=Object.entries(zones).map(([z,ks])=>'<div class="card"><h2>'+esc(z)+'</h2><ul>'+ks.map(k=>{const u=unit(k);const n=counts[k]||0;const t=u==='szt.'?n+' szt.':(u==='rabata'?'rabata':'');return '<li><button data-k="'+esc(k)+'"><span class="dot" style="background:'+esc(C[k].c)+'"></span><span>'+esc(C[k].n)+'</span><span class="cnt">'+esc(t)+'</span></button></li>';}).join('')+'</ul></div>').join('');
 document.getElementById('zones').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;if(window._show)window._show(b.dataset.k);fig.scrollIntoView({behavior:'smooth',block:'center'});});
 }
