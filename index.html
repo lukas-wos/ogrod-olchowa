@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ogród 530/34 – 3D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f4ee,#121612);--ink:light-dark(#1d2a1f,#e6ece4);--mute:light-dark(#5b6b5d,#9fb0a2);--leaf:light-dark(#2f6b3a,#7fc28b);--card:light-dark(#ffffff,#1b211c);--line:light-dark(#dcd8cc,#2c352d);--acc:#c25a34}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+.band{padding:clamp(20px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.head h1{font-size:clamp(30px,4.4vw,48px)}
+.head p{color:var(--mute);margin:.5em 0 0;max-width:68ch}
+</style>
+<header class="band head"><div class="wrap">
+<h1>Ogród przy domu na działce 530/34</h1>
+<p>Koncepcja nasadzeń na prawdziwym obrysie działki (ok. 50,5 × 13,5 m) i budynku z ewidencji. Obracaj scenę myszką lub palcem, przybliżaj kółkiem, kliknij roślinę, żeby zobaczyć, co to jest.</p>
+</div></header>
+
+<style>
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;padding-top:0}
+.fig{position:relative;height:min(68vh,620px);min-height:400px;border-radius:14px;overflow:hidden;background:#cfe3ef}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:#2b3a2d;font-weight:600}
+.side{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h2{font-size:22px}
+.lat{font-style:italic;color:var(--mute);margin:.2em 0 .5em}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 15px Manrope,sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--leaf);color:var(--bg);border-color:var(--leaf)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.small{font-size:13px;color:var(--mute)}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}.fig{height:60vh}}
+</style>
+<section class="band stage wrap">
+<div class="fig" id="fig"><div id="load">Wczytuję scenę 3D…</div></div>
+<div class="side">
+<div class="card" id="info" aria-live="polite">
+<h2>Kliknij roślinę</h2>
+<p class="lat">albo pozycję w legendzie poniżej</p>
+<p>Każde drzewo, krzew, żywopłot i rabata ma opis: co to za gatunek i dlaczego stoi w tym miejscu.</p>
+</div>
+<div class="card">
+<div class="btns">
+<button id="v3d" aria-pressed="true">Widok 3D</button>
+<button id="vtop" aria-pressed="false">Z góry</button>
+<button id="vlab" aria-pressed="true">Podpisy</button>
+</div>
+<p class="small" style="margin:.8em 0 0">Słońce ustawione jak w letnie popołudnie (od południowego zachodu). Strzałka N pokazuje północ: działka jest obrócona o ok. 12° względem osi północ–południe.</p>
+</div>
+</div>
+</section>
+
+<style>
+.zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px;margin-top:16px}
+.zones h2{font-size:22px;margin-bottom:.4em}
+.zones ul{list-style:none;padding:0;margin:0}
+.zones li button{width:100%;display:flex;align-items:center;gap:10px;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:6px 2px;font-weight:400}
+.zones li button:hover{background:color-mix(in srgb,var(--leaf) 10%,transparent)}
+.dot{width:14px;height:14px;border-radius:50%;flex:none;border:1px solid #0002}
+.cnt{margin-left:auto;color:var(--mute);white-space:nowrap}
+.legend h2.t{font-size:clamp(26px,3vw,34px)}
+</style>
+<section class="band legend"><div class="wrap">
+<h2 class="t">Rozplanowanie według stref</h2>
+<div class="zones" id="zones"></div>
+<p class="small" style="margin-top:1.4em">To przykładowa koncepcja: gatunki są dobrane do klimatu Podkarpacia (strefa 6b) i do nasłonecznienia stref, ale nie znam gleby ani Twoich upodobań. Granice i budynek pochodzą z ewidencji gruntów i budynków powiatu łańcuckiego, a wysokość domu i dachu jest przyjęta orientacyjnie. Odległość drzew od granicy warto sprawdzić z sąsiadem; prawo nie podaje minimum dla nasadzeń, ale gałęzie przechodzące na sąsiednią działkę można kazać przyciąć.</p>
+</div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const C={
+dom:{n:'Dom – połowa bliźniaka',l:'budynek mieszkalny, dz. 530/34',d:'Obrys z ewidencji budynków. Wysokość i dach przyjęte orientacyjnie.',c:'#f2eee6',z:'Zabudowa'},
+domN:{n:'Druga połowa bliźniaka',l:'dz. 530/43 (nr 94)',d:'Sąsiednia połowa budynku – pokazana dla kontekstu.',c:'#e2ddd2',z:'Zabudowa'},
+dach:{n:'Dach',l:'kształt orientacyjny',d:'Dach czterospadowy przyjęty poglądowo.',c:'#8a4a36',z:'Zabudowa'},
+podjazd:{n:'Podjazd i dojście',l:'kostka betonowa, szara',d:'Ok. 3,3 m szerokości od drogi 6044 do frontu domu.',c:'#a9a8a3',z:'Ogród frontowy'},
+grabN:{n:'Niski żywopłot z grabu',l:'Carpinus betulus',d:'Formowany na ok. 1,1 m wzdłuż drogi. Oddziela front od ulicy, ale nie zasłania domu; zimą trzyma suche brązowe liście.',c:'#3f7a35',z:'Ogród frontowy'},
+swida:{n:'Świdośliwa Lamarcka',l:'Amelanchier lamarckii',d:'Małe drzewo (4–6 m) od strony drogi: białe kwiaty w kwietniu, jadalne owoce w czerwcu i pomarańczowoczerwona jesień.',c:'#c8622e',z:'Ogród frontowy'},
+rozpl:{n:'Rozplenica japońska',l:'Pennisetum alopecuroides „Hameln”',d:'Niska trawa ozdobna (ok. 50 cm) przy wejściu; puszyste kłosy od sierpnia, ładna też zimą.',c:'#c9b77a',z:'Ogród frontowy'},
+lawF:{n:'Lawenda wąskolistna',l:'Lavandula angustifolia',d:'Słoneczna rabata przy podjeździe (wschodnia ekspozycja, przedpołudniowe słońce). Pachnie przy wejściu.',c:'#8a73c9',z:'Ogród frontowy'},
+sciezka:{n:'Ścieżka z płyt',l:'płyty 60 × 60 cm w trawie',d:'Przejście północną stroną domu z frontu do ogrodu za domem.',c:'#bdb6a8',z:'Pas cienia (północ)'},
+annab:{n:'Hortensja krzewiasta „Annabelle”',l:'Hydrangea arborescens',d:'Rośnie dobrze w cieniu północnej ściany. Duże białe kule kwiatów od czerwca do września, zimą przycinana nisko.',c:'#f4f6ee',z:'Pas cienia (północ)'},
+funkia:{n:'Funkie',l:'Hosta, odmiany niebieskolistne',d:'Byliny liściowe na cień, obwódka wzdłuż ścieżki.',c:'#5f8f8a',z:'Pas cienia (północ)'},
+papr:{n:'Nerecznica samcza',l:'Dryopteris filix-mas',d:'Paproć na najciemniejsze miejsce przy płocie; nie wymaga pielęgnacji.',c:'#2f5a2a',z:'Pas cienia (północ)'},
+taras:{n:'Taras drewniany',l:'ok. 3,8 × 7,6 m',d:'Przy zachodniej ścianie domu; słońce od południa do wieczora.',c:'#a2754a',z:'Ogród za domem'},
+grab:{n:'Żywopłot z grabu',l:'Carpinus betulus',d:'Formowany na 1,6–1,8 m wzdłuż granicy z działką 530/43. Daje prywatność przez cały rok i dobrze znosi cięcie.',c:'#3f7a35',z:'Ogród za domem'},
+wisnia:{n:'Wiśnia piłkowana „Kanzan”',l:'Prunus serrulata',d:'Drzewo ozdobne obok tarasu: różowe pełne kwiaty w maju, cień na taras po południu.',c:'#e79ab6',z:'Ogród za domem'},
+lilak:{n:'Lilak pospolity',l:'Syringa vulgaris',d:'Wysoki krzew przy płocie północnym, pachnące kwiaty w maju.',c:'#9b6fc3',z:'Ogród za domem'},
+kalina:{n:'Kalina koralowa „Roseum”',l:'Viburnum opulus',d:'Krzew 3 m, białe kule kwiatów w maju–czerwcu, ładnie przebarwia się jesienią.',c:'#f0efe4',z:'Ogród za domem'},
+tawula:{n:'Tawuła van Houtte’a',l:'Spiraea × vanhouttei',d:'Łukowate pędy obsypane białymi kwiatami w maju; niewymagająca.',c:'#dfe8d0',z:'Ogród za domem'},
+forsy:{n:'Forsycja pośrednia',l:'Forsythia × intermedia',d:'Pierwsze żółte kwiaty wiosny (marzec–kwiecień).',c:'#e7c637',z:'Ogród za domem'},
+lawenda:{n:'Lawenda wąskolistna',l:'Lavandula angustifolia',d:'Rabata bylinowa przed krzewami, pełne słońce.',c:'#8a73c9',z:'Ogród za domem'},
+jezowka:{n:'Jeżówka purpurowa',l:'Echinacea purpurea',d:'Kwitnie od lipca do września, przyciąga motyle i pszczoły.',c:'#d0568a',z:'Ogród za domem'},
+szalwia:{n:'Szałwia omszona',l:'Salvia nemorosa',d:'Fioletowo-niebieskie kłosy od czerwca; po przycięciu kwitnie ponownie.',c:'#5a4fb0',z:'Ogród za domem'},
+grzadki:{n:'Podwyższone grządki warzywne',l:'3 skrzynie 1,2 × 3 m',d:'Na warzywa i zioła, w pełnym słońcu, blisko domu i kranu.',c:'#7a5636',z:'Warzywnik i sad'},
+jablon:{n:'Jabłoń',l:'Malus domestica, podkładka półkarłowa',d:'Np. „Szampion” i „Antonówka” dla zapylenia; dorasta do ok. 3–4 m.',c:'#4f8f3a',z:'Warzywnik i sad'},
+grusza:{n:'Grusza „Konferencja”',l:'Pyrus communis',d:'Smaczna, odporna odmiana; na podkładce półkarłowej ok. 4 m.',c:'#5f9a44',z:'Warzywnik i sad'},
+sliwa:{n:'Śliwa „Węgierka Dąbrowicka”',l:'Prunus domestica',d:'Samopylna, dobra na powidła; w rogu działki.',c:'#4b7f3c',z:'Warzywnik i sad'},
+szopa:{n:'Domek narzędziowy i kompostownik',l:'ok. 2 × 2,5 m',d:'Schowany w zachodnim rogu, za drzewami owocowymi.',c:'#7d6a58',z:'Warzywnik i sad'}
+};
+const fig=document.getElementById('fig'),info=document.getElementById('info');
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const counts={};
+if(!window.THREE){document.getElementById('load').textContent='Nie udało się wczytać biblioteki 3D. Odśwież stronę.';}
+else{
+const T=THREE,scene=new T.Scene();scene.background=new T.Color('#cfe3ef');scene.fog=new T.Fog('#cfe3ef',90,170);
+const ren=new T.WebGLRenderer({antialias:true});ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFSoftShadowMap;
+fig.appendChild(ren.domElement);document.getElementById('load').remove();
+const cam=new T.PerspectiveCamera(42,1,0.5,400);
+const ctl=new T.OrbitControls(cam,ren.domElement);ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI/2.08;ctl.minDistance=8;ctl.maxDistance=140;
+const V=(w,v,y=0)=>new T.Vector3(-w,y,-v);
+scene.add(new T.HemisphereLight('#eaf4ff','#5d6b45',0.62));
+const sun=new T.DirectionalLight('#fff3dc',0.85);sun.position.copy(V(48,-22,34));sun.target.position.copy(V(27,4,0));
+sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-45,right:45,top:45,bottom:-45,near:1,far:120});sun.shadow.bias=-0.0006;
+scene.add(sun,sun.target);
+const mats={};const M=k=>mats[k]||(mats[k]=new T.MeshLambertMaterial({color:C[k]?C[k].c:k}));
+const pick=[];
+function add(mesh,k,y){mesh.castShadow=true;mesh.receiveShadow=true;if(k){mesh.userData.k=k;pick.push(mesh);}scene.add(mesh);return mesh;}
+function shapeOf(pts){const s=new T.Shape();pts.forEach(([w,v],i)=>i?s.lineTo(-w,v):s.moveTo(-w,v));return s;}
+function flat(pts,mat,y,h){const g=h?new T.ExtrudeGeometry(shapeOf(pts),{depth:h,bevelEnabled:false}):new T.ShapeGeometry(shapeOf(pts));g.rotateX(-Math.PI/2);const m=new T.Mesh(g,mat);m.position.y=y;return m;}
+function rect(w1,v1,w2,v2,k,y,h){counts[k]=(counts[k]||0)+1;return add(flat([[w1,v1],[w2,v1],[w2,v2],[w1,v2]],M(k),y,h),k);}
+const env=new T.Mesh(new T.PlaneGeometry(260,260),new T.MeshLambertMaterial({color:'#93a874'}));env.rotation.x=-Math.PI/2;env.position.set(-26,-0.05,-3);env.receiveShadow=true;scene.add(env);
+const road=flat([[-5.4,-30],[0,-30],[0,40],[-5.4,40]],new T.MeshLambertMaterial({color:'#8d8f8c'}),-0.03);road.receiveShadow=true;scene.add(road);
+const plot=[[0,0],[0,13.51],[50.51,13.5],[53.01,1.04],[51.91,0.01],[22.66,0]];
+const lawn=flat(plot,new T.MeshLambertMaterial({color:'#7fae52'}),0);lawn.receiveShadow=true;scene.add(lawn);
+const nb=flat([[0,0],[51.91,0.01],[50.6,-13.4],[0,-13.5]],new T.MeshLambertMaterial({color:'#a3bb82'}),-0.02);nb.receiveShadow=true;scene.add(nb);
+const half=[[7.95,0],[7.95,3.9],[9.6,3.9],[9.6,8.1],[21.15,8.1],[21.15,6.4],[22.65,6.4],[22.65,0]];
+counts.dom=1;counts.domN=1;counts.dach=1;
+add(flat(half,M('dom'),0,6),'dom');add(flat(half.map(([w,v])=>[w,-v]).reverse(),M('domN'),0,6),'domN');
+const roof=new T.Mesh(new T.ConeGeometry(1,3.4,4),M('dach'));roof.geometry.rotateY(Math.PI/4);roof.scale.set(15.8/Math.SQRT2,1,17.2/Math.SQRT2);roof.position.copy(V(15.3,0,6+1.7));add(roof,'dach');
+const fenceM=new T.MeshLambertMaterial({color:'#6b6256',transparent:true,opacity:.55});
+function fence(a,b,h){const A=V(a[0],a[1]),B=V(b[0],b[1]);const L=A.distanceTo(B);const m=new T.Mesh(new T.BoxGeometry(L,h,0.06),fenceM);m.position.copy(A.clone().add(B).multiplyScalar(.5));m.position.y=h/2;m.rotation.y=-Math.atan2(B.z-A.z,B.x-A.x);m.castShadow=true;scene.add(m);}
+fence([0,13.51],[50.51,13.5],1.4);fence([50.51,13.5],[53.01,1.04],1.4);fence([53.01,1.04],[51.91,0.01],1.4);
+function hedge(w1,v1,w2,v2,h,t,k){const A=V(w1,v1),B=V(w2,v2);const L=A.distanceTo(B);const m=new T.Mesh(new T.BoxGeometry(L,h,t),M(k));m.position.copy(A.clone().add(B).multiplyScalar(.5));m.position.y=h/2;m.rotation.y=-Math.atan2(B.z-A.z,B.x-A.x);counts[k]=(counts[k]||0)+1;add(m,k);}
+const trunkM=new T.MeshLambertMaterial({color:'#6b4a33'});
+function tree(w,v,h,r,k){const g=new T.Group();const tr=new T.Mesh(new T.CylinderGeometry(.13,.2,h*.45,8),trunkM);tr.position.y=h*.22;tr.castShadow=true;const cr=new T.Mesh(new T.IcosahedronGeometry(r,1),M(k));cr.position.y=h-r*.8;cr.scale.y=.85;cr.castShadow=true;cr.userData.k=k;tr.userData.k=k;pick.push(cr,tr);g.add(tr,cr);g.position.copy(V(w,v));scene.add(g);counts[k]=(counts[k]||0)+1;}
+function bush(w,v,r,k,sy=.8){const m=new T.Mesh(new T.IcosahedronGeometry(r,1),M(k));m.position.copy(V(w,v,r*sy*.9));m.scale.y=sy;counts[k]=(counts[k]||0)+1;add(m,k);}
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+function bed(w1,v1,w2,v2,n,r,k,cone){const soil=flat([[w1,v1],[w2,v1],[w2,v2],[w1,v2]],new T.MeshLambertMaterial({color:'#6e5440'}),0.02);soil.receiveShadow=true;scene.add(soil);for(let i=0;i<n;i++){const w=w1+(w2-w1)*rnd(),v=v1+(v2-v1)*rnd();const g=cone?new T.ConeGeometry(r,r*2.4,6):new T.IcosahedronGeometry(r,0);const m=new T.Mesh(g,M(k));m.position.copy(V(w,v,cone?r*1.2:r*.7));add(m,k);}counts[k]=(counts[k]||0)+n;}
+rect(0,0.3,7.95,3.6,'podjazd',0.02);rect(6.2,3.6,9.6,4.8,'podjazd',0.021);counts.podjazd=1;
+hedge(0.6,4.4,0.6,13.1,1.1,0.6,'grabN');
+tree(3.6,10.4,5,1.9,'swida');
+bed(1.2,5.2,4.2,7.8,14,.32,'lawF');
+for(const [w,v] of [[6.6,6],[7.6,7.4],[8.6,5.6],[6.4,7.7],[8.7,7.6]])bush(w,v,.45,'rozpl',1.1);
+for(let w=10.2;w<23.5;w+=1.15){const m=new T.Mesh(new T.BoxGeometry(.6,.05,.6),M('sciezka'));m.position.copy(V(w,9.3,.03));add(m,'sciezka');}counts.sciezka=1;
+for(const w of [11,13.6,16.2,18.8])bush(w,12.4,.75,'annab');
+bed(10,10.2,21,11.1,12,.34,'funkia');
+for(const [w,v] of [[20.3,12.6],[21.2,11.9],[19.7,11.8]])bush(w,v,.5,'papr',1.2);
+rect(22.65,0.3,26.45,7.9,'taras',0,.16);
+hedge(26.9,0.5,51.6,0.5,1.8,0.8,'grab');
+tree(29.6,7.4,5.2,2.2,'wisnia');
+[['lilak',24.4,1.3],['kalina',28.3,1.2],['tawula',31.9,1],['forsy',35.2,1.1],['lilak',38.6,1.3],['kalina',42.2,1.15]].forEach(([k,w,r])=>bush(w,12.4,r,k,.95));
+bed(23.2,10.3,29,11.3,16,.3,'lawenda');bed(29,10.3,35,11.3,16,.3,'jezowka');bed(35,10.3,41.5,11.3,16,.3,'szalwia');
+for(const v of [2.1,4.4,6.7])rect(39.4,v,42.4,v+1.2,'grzadki',0,.42);counts.grzadki=3;
+tree(45.6,3.8,3.8,1.8,'jablon');tree(45.4,9.2,3.8,1.8,'jablon');tree(49.4,6.6,4.2,1.9,'grusza');tree(48.9,11.4,3.9,1.7,'sliwa');
+const shed=rect(48.3,1.3,50.6,3.4,'szopa',0,2.2);counts.szopa=1;
+const sr=new T.Mesh(new T.ConeGeometry(1.75,.9,4),M('dach'));sr.geometry.rotateY(Math.PI/4);sr.scale.set(1,1,.92);sr.position.copy(V(49.45,2.35,2.65));add(sr,'szopa');
+function label(txt,w,v,y,s=1){const c=document.createElement('canvas');const x=c.getContext('2d');x.font='600 44px Manrope, sans-serif';const tw=x.measureText(txt).width;c.width=tw+40;c.height=72;x.font='600 44px Manrope, sans-serif';x.fillStyle='rgba(255,255,255,.88)';x.beginPath();x.roundRect?x.roundRect(0,0,c.width,72,18):x.rect(0,0,c.width,72);x.fill();x.fillStyle='#1d2a1f';x.textBaseline='middle';x.fillText(txt,20,38);const sp=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),depthTest:false}));sp.scale.set(c.width/72*1.6*s,1.6*s,1);sp.position.copy(V(w,v,y));sp.renderOrder=9;scene.add(sp);return sp;}
+const labels=[label('Ogród frontowy',4,2,4.5),label('Pas cienia',15.5,11,3.2),label('Taras',24.5,4,2.6),label('Trawnik',33,4.5,2.2),label('Warzywnik',41,5.3,2.4),label('Sad',47.5,8,6),label('Droga 6044',-2.7,-6,1.6),label('Dz. 530/43 (sąsiad)',33,-7,1.6),label('Dz. 530/34',33,16,1.6)];
+const nd=[0.201,0.98];const n0=V(57,10,.1),n1=V(57+nd[0]*6,10+nd[1]*6,.1);
+const ar=new T.ArrowHelper(n1.clone().sub(n0).normalize(),n0,6,'#c25a34',1.6,1);scene.add(ar);labels.push(label('N',57+nd[0]*7.8,10+nd[1]*7.8,.9,.9));
+let hl=null;
+function show(k){const p=C[k];if(!p)return;info.innerHTML='<h2>'+esc(p.n)+'</h2><p class="lat">'+esc(p.l)+'</p><p>'+esc(p.d)+'</p><p class="small">Strefa: '+esc(p.z)+'</p>';
+if(hl&&mats[hl])mats[hl].emissive.set('#000');hl=k;if(mats[k])mats[k].emissive.set('#5a3a10');}
+const ray=new T.Raycaster(),mp=new T.Vector2();let down=null;
+function hit(e){const r=ren.domElement.getBoundingClientRect();mp.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mp,cam);const h=ray.intersectObjects(pick,false)[0];return h&&h.object.userData.k;}
+ren.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];});
+ren.domElement.addEventListener('pointerup',e=>{if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<6){const k=hit(e);if(k)show(k);}down=null;});
+ren.domElement.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')ren.domElement.style.cursor=hit(e)?'pointer':'grab';});
+const ctr=V(27,3.5);
+function view(top){if(top){cam.position.set(ctr.x,78,ctr.z+0.01);}else{cam.position.copy(V(30,-38,50));}ctl.target.copy(ctr);ctl.update();
+document.getElementById('v3d').setAttribute('aria-pressed',!top);document.getElementById('vtop').setAttribute('aria-pressed',top);}
+document.getElementById('v3d').onclick=()=>view(false);document.getElementById('vtop').onclick=()=>view(true);
+const lb=document.getElementById('vlab');lb.onclick=()=>{const on=lb.getAttribute('aria-pressed')!=='true';lb.setAttribute('aria-pressed',on);labels.forEach(l=>l.visible=on);};
+view(false);
+function size(){const w=fig.clientWidth,h=fig.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+const ro=new ResizeObserver(size);ro.observe(fig);size();
+ren.setAnimationLoop(()=>{ctl.update();ren.render(scene,cam);});
+window._show=show;
+}
+const zones={};Object.entries(C).forEach(([k,p])=>{if(p.z==='Zabudowa'||k==='dach')return;(zones[p.z]=zones[p.z]||[]).push(k);});
+const unit=k=>['podjazd','sciezka','taras','grabN','grab'].includes(k)?'':(['lawF','funkia','lawenda','jezowka','szalwia'].includes(k)?'rabata':'szt.');
+document.getElementById('zones').innerHTML=Object.entries(zones).map(([z,ks])=>'<div class="card"><h2>'+esc(z)+'</h2><ul>'+ks.map(k=>{const u=unit(k);const n=counts[k]||0;const t=u==='szt.'?n+' szt.':(u==='rabata'?'rabata':'');return '<li><button data-k="'+esc(k)+'"><span class="dot" style="background:'+esc(C[k].c)+'"></span><span>'+esc(C[k].n)+'</span><span class="cnt">'+esc(t)+'</span></button></li>';}).join('')+'</ul></div>').join('');
+document.getElementById('zones').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;if(window._show)window._show(b.dataset.k);fig.scrollIntoView({behavior:'smooth',block:'center'});});
+}
+</script>
+</body>
+</html>
