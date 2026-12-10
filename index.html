@@ -41,6 +41,7 @@ button{font:600 15px Manrope,sans-serif;min-height:44px;padding:0 14px;border-ra
 button[aria-pressed=true]{background:var(--leaf);color:var(--bg);border-color:var(--leaf)}
 button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .small{font-size:13px;color:var(--mute)}
+.ph{margin:.2em 0 .8em}.ph img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:var(--line)}.ph figcaption{font-size:12px;color:var(--mute);margin-top:4px;line-height:1.35}.ph a,.phlink{color:var(--leaf)}.phlink{display:inline-block;margin:.2em 0 .6em;font-weight:600}
 @media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}.fig{height:60vh}}
 </style>
 <section class="band stage wrap">
@@ -49,7 +50,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 <div class="card" id="info" aria-live="polite">
 <h2>Kliknij roślinę</h2>
 <p class="lat">albo pozycję w legendzie poniżej</p>
-<p>Każde drzewo, krzew, żywopłot, rabata i przyłącze ma opis: co to jest i dlaczego znajduje się w tym miejscu.</p>
+<p>Każde drzewo, krzew, żywopłot, rabata i przyłącze ma opis, a rośliny także zdjęcie: co to jest i dlaczego znajduje się w tym miejscu.</p>
 </div>
 <div class="card">
 <div class="btns">
@@ -78,7 +79,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 <section class="band legend"><div class="wrap">
 <h2 class="t">Rozplanowanie według stref</h2>
 <div class="zones" id="zones"></div>
-<p class="small" style="margin-top:1.4em">Projekt koncepcyjny – gatunki dobrane do klimatu Podkarpacia (strefa 6b) i do nasłonecznienia poszczególnych stref; dobór odmian do uzgodnienia. Granice działki i obrys budynku według ewidencji gruntów i budynków, przebieg sieci według mapy uzbrojenia terenu (GESUT); wysokość domu i dachu orientacyjna. Drzewa posadzono co najmniej 2 m od przewodów, a żywopłot ma przerwę nad przyłączem gazu. Przed sadzeniem drzew i innymi pracami ziemnymi przebieg sieci należy wytyczyć w terenie.</p>
+<p class="small" style="margin-top:1.4em">Projekt koncepcyjny – gatunki dobrane do klimatu Podkarpacia (strefa 6b) i do nasłonecznienia poszczególnych stref; dobór odmian do uzgodnienia. Granice działki i obrys budynku według ewidencji gruntów i budynków, przebieg sieci według mapy uzbrojenia terenu (GESUT); wysokość domu i dachu orientacyjna. Drzewa posadzono co najmniej 2 m od przewodów, a żywopłot ma przerwę nad przyłączem gazu. Przed sadzeniem drzew i innymi pracami ziemnymi przebieg sieci należy wytyczyć w terenie. Zdjęcia roślin są poglądowe i pochodzą z Wikimedia Commons – autor i licencja podane pod każdym zdjęciem.</p>
 </div></section>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -119,6 +120,30 @@ gaz:{n:'Przyłącze gazowe',l:'gs25, wg mapy uzbrojenia terenu',d:'Wychodzi przy
 prad:{n:'Kabel elektroenergetyczny',l:'sieć niskiego napięcia, wg mapy uzbrojenia terenu',d:'Biegnie wzdłuż granicy z drogą, ok. 0,5 m w głąb działki. Pas przy granicy zostaje pod trawnikiem.',c:'#d0342c',z:'Przyłącza'},
 zk:{n:'Złącze kablowe',l:'szafka elektryczna przy granicy',d:'Przy granicy z drogą, naprzeciw ściany dzielącej bliźniak. Dostęp do szafki pozostaje wolny.',c:'#d0342c',z:'Przyłącza'}
 };
+const PH={
+grab:['e/e6/Carpinus_betulus_36zz.jpg/960px-Carpinus_betulus_36zz.jpg','David J. Stang','CC BY-SA 4.0'],
+swida:['9/9d/Amelanchier_lamarckii_RF.jpg/960px-Amelanchier_lamarckii_RF.jpg','Robert Flogaus-Faust','CC BY 4.0'],
+rozpl:['e/e7/Pennisetum_alopecuroides_%27Hameln%27_kz01.jpg/960px-Pennisetum_alopecuroides_%27Hameln%27_kz01.jpg','Krzysztof Ziarnek, Kenraiz','CC BY-SA 4.0'],
+lawenda:['2/28/Lavandula_angustifolia_in_Sedovo_1.jpg/960px-Lavandula_angustifolia_in_Sedovo_1.jpg','Andrey Butko','CC BY-SA 3.0'],
+annab:['e/e6/Hydrangea_arborescens_%27Annabelle%27_at_Coker_Arboretum_02.jpg/960px-Hydrangea_arborescens_%27Annabelle%27_at_Coker_Arboretum_02.jpg','Hameltion','CC BY-SA 4.0'],
+funkia:['9/99/Hosta_Paradise_Joyce.jpg/960px-Hosta_Paradise_Joyce.jpg','Keeshenzen','CC BY-SA 3.0'],
+papr:['5/50/2026._Dryopteris_Filix-mas_na_beira_do_r%C3%ADo_Sar._Santiago_de_Compostela.jpg/960px-2026._Dryopteris_Filix-mas_na_beira_do_r%C3%ADo_Sar._Santiago_de_Compostela.jpg','Luis Miguel Bugallo Sánchez','CC BY-SA 4.0'],
+wisnia:['1/10/Cerisier_du_Japon_Prunus_serrulata.jpg/960px-Cerisier_du_Japon_Prunus_serrulata.jpg','Myrabella','CC BY-SA 3.0'],
+lilak:['5/58/Flowers_of_Syringa_vulgaris.jpg/960px-Flowers_of_Syringa_vulgaris.jpg','Krzysztof Golik','CC BY-SA 4.0'],
+kalina:['6/61/Viburnum_opulus_%27Roseum%27_Kalina_koralowa_odm._p%C5%82onna_2021-06-02_02.jpg/960px-Viburnum_opulus_%27Roseum%27_Kalina_koralowa_odm._p%C5%82onna_2021-06-02_02.jpg','Agnieszka Kwiecień, Nova','CC BY-SA 4.0'],
+tawula:['b/bc/Spiraea_%C3%97_vanhouttei_in_Dnipro.jpg/960px-Spiraea_%C3%97_vanhouttei_in_Dnipro.jpg','Alex Blokha','CC BY-SA 4.0'],
+forsy:['8/87/Forsythia_%C3%97_intermedia%2C_Mount_Lebanon%2C_2015-04-14%2C_02.jpg/960px-Forsythia_%C3%97_intermedia%2C_Mount_Lebanon%2C_2015-04-14%2C_02.jpg','Cbaile19','CC0'],
+jezowka:['8/88/Echinacea_purpurea%2C_Jard%C3%ADn_Bot%C3%A1nico%2C_M%C3%BAnich%2C_Alemania%2C_2013-09-08%2C_DD_01.jpg/960px-Echinacea_purpurea%2C_Jard%C3%ADn_Bot%C3%A1nico%2C_M%C3%BAnich%2C_Alemania%2C_2013-09-08%2C_DD_01.jpg','Diego Delso','CC BY-SA 3.0'],
+szalwia:['e/e6/Salvia_nemorosa_RF.jpg/960px-Salvia_nemorosa_RF.jpg','Robert Flogaus-Faust','CC BY 4.0'],
+jablon:['1/19/Tree_with_red_apples_in_Barkedal_4.jpg/960px-Tree_with_red_apples_in_Barkedal_4.jpg','W.carter','CC0'],
+grusza:['7/77/Pyrus_communis_%27Conferences%27_from_Savoie.jpg/960px-Pyrus_communis_%27Conferences%27_from_Savoie.jpg','Mleprince','CC BY-SA 3.0'],
+sliwa:['4/46/Prunera_amb_fruits_als_Miralbons%2C_Gata.jpg/960px-Prunera_amb_fruits_als_Miralbons%2C_Gata.jpg','Joanbanjo','CC BY-SA 4.0']};
+PH.grabN=PH.grab;PH.lawF=PH.lawenda;
+function photo(k){const p=PH[k];if(!p)return null;const name=decodeURIComponent(p[0].split('/')[2]);const page='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(name.replace(/ /g,'_'));
+const f=document.createElement('figure');f.className='ph';const img=document.createElement('img');img.alt=C[k].n;img.loading='lazy';img.src='https://thumb.wikimedia.org/wikipedia/commons/thumb/'+p[0];
+const cap=document.createElement('figcaption');cap.append('Fot. '+p[1]+', '+p[2]+', ');const a=document.createElement('a');a.href=page;a.textContent='Wikimedia Commons';a.target='_blank';a.rel='noopener';cap.append(a);cap.append(' · zdjęcie poglądowe');
+img.onerror=()=>{const l=document.createElement('a');l.href=page;l.target='_blank';l.rel='noopener';l.className='phlink';l.textContent='Zobacz zdjęcie tej rośliny →';img.replaceWith(l);};
+f.append(img,cap);return f;}
 const fig=document.getElementById('fig'),info=document.getElementById('info');
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const counts={};
@@ -255,7 +280,7 @@ const labels=[label('Ogród frontowy',4,2,4.5),label('Pas cienia',15.5,11,3.2),l
 const nd=[0.201,0.98];const n0=V(57,10,.1),n1=V(57+nd[0]*6,10+nd[1]*6,.1);
 const ar=new T.ArrowHelper(n1.clone().sub(n0).normalize(),n0,6,'#c25a34',1.6,1);scene.add(ar);labels.push(label('N',57+nd[0]*7.8,10+nd[1]*7.8,.9,.9));
 let hl=null;
-function show(k){const p=C[k];if(!p)return;info.innerHTML='<h2>'+esc(p.n)+'</h2><p class="lat">'+esc(p.l)+'</p><p>'+esc(p.d)+'</p><p class="small">Strefa: '+esc(p.z)+'</p>';
+function show(k){const p=C[k];if(!p)return;info.innerHTML='<h2>'+esc(p.n)+'</h2><p class="lat">'+esc(p.l)+'</p><p>'+esc(p.d)+'</p><p class="small">Strefa: '+esc(p.z)+'</p>';const ph=photo(k);if(ph)info.insertBefore(ph,info.children[2]);
 if(hl&&mats[hl])mats[hl].emissive.set('#000');hl=k;if(mats[k]&&mats[k].emissive)mats[k].emissive.set('#5a3a10');}
 const ray=new T.Raycaster(),mp=new T.Vector2();let down=null;
 function hit(e){const r=ren.domElement.getBoundingClientRect();mp.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mp,cam);const h=ray.intersectObjects(pick,false)[0];return h&&h.object.userData.k;}
