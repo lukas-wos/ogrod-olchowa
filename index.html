@@ -95,6 +95,7 @@ dach:{n:'Dach',l:'dachówka grafitowa',d:'Dach dwuspadowy z lukarną od frontu i
 kosz:{n:'Miejsce na kosze na śmieci',l:'osłona z paneli ogrodzeniowych, podłoga z kostki',d:'Ok. 2,1 × 2,1 m w narożniku przy drodze i ogrodzeniu od północy, na 3–4 pojemniki. Panele w kolorze ogrodzenia, od strony drogi furtka do wystawiania koszy, od ogrodu wejście ze ścieżki z płyt. Pod spodem biegnie kabel i kolektor kanalizacji, a tuż obok jest studzienka – podłoga z kostki na podsypce, słupki bez głębokich fundamentów, właz studzienki musi zostać dostępny.',c:'#3a3e44',z:'Ogród frontowy'},
 plyty:{n:'Ścieżka z płyt w trawniku',l:'płyty ok. 60 × 45 cm',d:'Od narożnika domu przy wejściu, ukośnie przez trawnik do miejsca na kosze.',c:'#c9c4b8',z:'Ogród frontowy'},
 stopien:{n:'Stopień przed wejściem',l:'ok. 15 cm, na całą szerokość wnęki',d:'Stopień przed wnęką wejściową, od ściany garażu do słupa; posadzka we wnęce na tej samej wysokości.',c:'#b9b6b0',z:'Ogród frontowy'},
+plot:{n:'Ogrodzenie z paneli',l:'panele 3D, grafit, wys. ok. 1,5 m',d:'Na granicy z działką 530/43 od drogi do frontu domu oraz od strony drogi przed żywopłotem, od furtki do miejsca na kosze. Ten sam typ paneli co brama, furtka i ogrodzenie sąsiadów.',c:'#3a3e44',z:'Ogród frontowy'},
 brama:{n:'Brama dwuskrzydłowa i furtka',l:'panele ogrodzeniowe, grafit',d:'Brama ok. 4,0 m (2 × 2,0 m) na wjeździe do garażu i furtka ok. 1,0 m na wprost wejścia, w linii granicy z drogą, w kolorze ogrodzenia. Skrzydła otwierane do środka działki.',c:'#3a3e44',z:'Ogród frontowy'},
 podjazd:{n:'Podjazd i dojście',l:'kostka betonowa, szara',d:'Jedna utwardzona powierzchnia od drogi 6044 do garażu i wejścia: od granicy z działką 530/43 do linii słupa przy wejściu (ok. 5,7 m szerokości).',c:'#a9a8a3',z:'Ogród frontowy'},
 odboj:{n:'Odbojówka z kostki',l:'pas szer. 80 cm wzdłuż ścian',d:'Wzdłuż frontowej ściany z oknem i całej bocznej (północnej) ściany domu. Odprowadza wodę od fundamentu, chroni elewację przed zachlapaniem i służy jako przejście bokiem domu do ogrodu (zamiast ścieżki z płyt).',c:'#a9a8a3',z:'Pas cienia (północ)'},
@@ -268,7 +269,12 @@ for(const [w,v] of [[0.15,11.3],[2.25,11.3],[2.25,12.0],[2.25,12.9],[2.25,13.42]
 function gpanel(v1,v2){const A=V(0.1,v1),B=V(0.1,v2);const L=A.distanceTo(B);const t=pt.clone();t.needsUpdate=true;t.repeat.set(L/0.2,GH/0.4);const m=new T.Mesh(new T.PlaneGeometry(L,GH),new T.MeshLambertMaterial({color:'#ffffff',map:t,transparent:true,alphaTest:.4,side:T.DoubleSide}));m.position.copy(A.clone().add(B).multiplyScalar(.5));m.position.y=GH/2+.06;m.rotation.y=-Math.atan2(B.z-A.z,B.x-A.x);m.castShadow=true;m.userData.k='brama';pick.push(m);scene.add(m);
 bx(0.07,0.13,v1,v2,0.04,0.1,mG2,'brama');bx(0.07,0.13,v1,v2,GH+.02,GH+.08,mG2,'brama');bx(0.07,0.13,v1,v1+.05,0.04,GH+.08,mG2,'brama');bx(0.07,0.13,v2-.05,v2,0.04,GH+.08,mG2,'brama');}
 gpanel(1.06,2.99);gpanel(3.01,4.94);gpanel(5.18,6.12);
-for(const v of [1.0,5.0,5.1,6.18])bx(0.04,0.16,v-.06,v+.06,0,GH+.18,mG2,'brama');counts.brama=1;}
+for(const v of [1.0,5.0,5.1,6.18])bx(0.04,0.16,v-.06,v+.06,0,GH+.18,mG2,'brama');counts.brama=1;
+function fseg(a,b){const A=V(a[0],a[1]),B=V(b[0],b[1]);const L=A.distanceTo(B);const n=Math.max(1,Math.ceil(L/2.5));
+for(let i=0;i<n;i++){const f0=i/n,f1=(i+1)/n;const P=A.clone().lerp(B,f0+.005),Q=A.clone().lerp(B,f1-.005);const l=P.distanceTo(Q);const t=pt.clone();t.needsUpdate=true;t.repeat.set(l/0.2,GH/0.4);
+const m=new T.Mesh(new T.PlaneGeometry(l,GH),new T.MeshLambertMaterial({color:'#ffffff',map:t,transparent:true,alphaTest:.4,side:T.DoubleSide}));m.position.copy(P.clone().add(Q).multiplyScalar(.5));m.position.y=GH/2+.06;m.rotation.y=-Math.atan2(B.z-A.z,B.x-A.x);m.castShadow=true;m.userData.k='plot';pick.push(m);scene.add(m);}
+for(let i=0;i<=n;i++){const p=A.clone().lerp(B,i/n);const po=new T.Mesh(new T.BoxGeometry(.08,GH+.15,.08),mG2);po.position.set(p.x,(GH+.15)/2,p.z);po.castShadow=true;po.userData.k='plot';pick.push(po);scene.add(po);}}
+fseg([0.55,0.04],[7.9,0.04]);fseg([0.1,6.24],[0.1,11.3]);counts.plot=1;}
 const mP=new T.MeshLambertMaterial({color:'#c9c4b8'});const P0=[8.2,6.7],P1=[2.8,12.45];const n=9;const ang=-Math.atan2(-(P1[1]-P0[1]),-(P1[0]-P0[0]));
 for(let i=0;i<n;i++){const f=i/(n-1);const w=P0[0]+(P1[0]-P0[0])*f,v=P0[1]+(P1[1]-P0[1])*f;const st=new T.Mesh(new T.BoxGeometry(.45,.05,.6),mP);st.position.copy(V(w,v,.03));st.rotation.y=ang;st.receiveShadow=true;st.userData.k='plyty';pick.push(st);scene.add(st);}counts.plyty=1;}counts.grabN=1;
 for(const w of [16.6,18.4,20.2])bush(w,12.4,.75,'annab');
@@ -317,7 +323,7 @@ ren.setAnimationLoop(()=>{ctl.update();ren.render(scene,cam);});
 window._show=show;
 }
 const zones={};Object.entries(C).forEach(([k,p])=>{if(p.z==='Zabudowa'||k==='dach')return;(zones[p.z]=zones[p.z]||[]).push(k);});
-const unit=k=>['podjazd','odboj','brama','kosz','plyty','stopien','sciezka','taras','grabN','grab','woda','gaz','prad','zk'].includes(k)?'':(['lawF','funkia','lawenda','jezowka','szalwia'].includes(k)?'rabata':'szt.');
+const unit=k=>['podjazd','odboj','brama','plot','kosz','plyty','stopien','sciezka','taras','grabN','grab','woda','gaz','prad','zk'].includes(k)?'':(['lawF','funkia','lawenda','jezowka','szalwia'].includes(k)?'rabata':'szt.');
 document.getElementById('zones').innerHTML=Object.entries(zones).map(([z,ks])=>'<div class="card"><h2>'+esc(z)+'</h2><ul>'+ks.map(k=>{const u=unit(k);const n=counts[k]||0;const t=u==='szt.'?n+' szt.':(u==='rabata'?'rabata':'');return '<li><button data-k="'+esc(k)+'"><span class="dot" style="background:'+esc(C[k].c)+'"></span><span>'+esc(C[k].n)+'</span><span class="cnt">'+esc(t)+'</span></button></li>';}).join('')+'</ul></div>').join('');
 document.getElementById('zones').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;if(window._show)window._show(b.dataset.k);fig.scrollIntoView({behavior:'smooth',block:'center'});});
 }
