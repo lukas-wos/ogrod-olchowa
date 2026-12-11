@@ -80,7 +80,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 <section class="band legend"><div class="wrap">
 <h2 class="t">Rozplanowanie według stref</h2>
 <div class="zones" id="zones"></div>
-<p class="small" style="margin-top:1.4em">Projekt koncepcyjny – gatunki dobrane do klimatu Podkarpacia (strefa 6b) i do nasłonecznienia poszczególnych stref; dobór odmian do uzgodnienia. Granice działki i obrys budynku według ewidencji gruntów i budynków, przebieg sieci według mapy uzbrojenia terenu (GESUT); wysokość domu i dachu orientacyjna. Drzewa posadzono co najmniej 2 m od przewodów, a żywopłot ma przerwę nad przyłączem gazu. Przed sadzeniem drzew i innymi pracami ziemnymi przebieg sieci należy wytyczyć w terenie. Zdjęcia roślin są poglądowe i pochodzą z Wikimedia Commons – autor i licencja podane pod każdym zdjęciem.</p>
+<p class="small" style="margin-top:1.4em">Projekt koncepcyjny – gatunki dobrane do klimatu Podkarpacia (strefa 6b) i do nasłonecznienia poszczególnych stref; dobór odmian do uzgodnienia. Granice działki i obrys budynku według ewidencji gruntów i budynków, przebieg sieci według mapy uzbrojenia terenu (GESUT); wysokość domu i dachu orientacyjna. Drzewa posadzono co najmniej 2 m od przewodów; żywopłot przy drodze przecina przyłącza gazu i kanalizacji, więc w tych miejscach sadzi się go płycej. Przed sadzeniem drzew i innymi pracami ziemnymi przebieg sieci należy wytyczyć w terenie. Zdjęcia roślin są poglądowe i pochodzą z Wikimedia Commons – autor i licencja podane pod każdym zdjęciem.</p>
 </div></section>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -92,14 +92,11 @@ dom:{n:'Dom – połowa bliźniaka',l:'budynek mieszkalny, dz. 530/34',d:'Odtwor
 sasiad:{n:'Sąsiedni bliźniak',l:'dz. 530/31 i kolejna, poglądowo',d:'Budynek sąsiadów od północy, pokazany dla kontekstu w takim samym wykonaniu jak dom.',c:'#f3f1ec',z:'Zabudowa'},
 domN:{n:'Druga połowa bliźniaka',l:'dz. 530/43 (nr 94)',d:'Sąsiednia połowa budynku – pokazana dla kontekstu.',c:'#e2ddd2',z:'Zabudowa'},
 dach:{n:'Dach',l:'dachówka grafitowa',d:'Dach dwuspadowy z lukarną od frontu i lukarną z balkonem od ogrodu, wg zdjęć; wysokość orientacyjna.',c:'#3b3f45',z:'Zabudowa'},
-podjazd:{n:'Podjazd i dojście',l:'kostka betonowa, szara',d:'Ok. 3,3 m szerokości od drogi 6044 do frontu domu.',c:'#a9a8a3',z:'Ogród frontowy'},
-grabN:{n:'Niski żywopłot z grabu',l:'Carpinus betulus',d:'Formowany na ok. 1,1 m tylko przed domem, między kanalizacją a wodociągiem biegnącymi wzdłuż drogi (ok. 1,3 m od każdego). Dalej na północ, nad gazem i kanalizacją, rosną już tylko niskie byliny.',c:'#4a6e36',z:'Ogród frontowy'},
-swida:{n:'Świdośliwa Lamarcka',l:'Amelanchier lamarckii, forma wielopniowa',d:'Niska forma krzewiasta (3–4 m) przed frontem, ok. 2 m od wodociągu i ponad 2 m od gazu. Białe kwiaty w kwietniu, jadalne owoce w czerwcu i pomarańczowoczerwona jesień.',c:'#6f9446',z:'Ogród frontowy'},
-rozpl:{n:'Rozplenica japońska',l:'Pennisetum alopecuroides „Hameln”',d:'Niska trawa ozdobna (ok. 50 cm) przy wejściu; puszyste kłosy od sierpnia, ładna też zimą.',c:'#c9b77a',z:'Ogród frontowy'},
-lawF:{n:'Lawenda wąskolistna',l:'Lavandula angustifolia',d:'Pas bylin w północnej części frontu, nad przyłączami gazu i kanalizacji: lawenda ma płytkie korzenie, a rabatę łatwo rozebrać przy ewentualnej naprawie.',c:'#8a73c9',z:'Ogród frontowy'},
+podjazd:{n:'Podjazd i dojście',l:'kostka betonowa, szara',d:'Jedna utwardzona powierzchnia od drogi 6044 do garażu i wejścia: od granicy z działką 530/43 do linii słupa przy wejściu (ok. 5,7 m szerokości).',c:'#a9a8a3',z:'Ogród frontowy'},
+odboj:{n:'Odbojówka z kostki',l:'pas szer. 80 cm wzdłuż ścian',d:'Wzdłuż frontowej ściany z oknem i całej bocznej (północnej) ściany domu. Odprowadza wodę od fundamentu, chroni elewację przed zachlapaniem i służy jako przejście bokiem domu do ogrodu.',c:'#a9a8a3',z:'Pas cienia (północ)'},
+grabN:{n:'Niski żywopłot z grabu',l:'Carpinus betulus',d:'Formowany na ok. 1,1 m wzdłuż drogi, od kostki przy wejściu do ogrodzenia z sąsiadem z północy, między kanalizacją a wodociągiem (ok. 1,3 m od każdego). Przecina przyłącza gazu i kanalizacji: w tych miejscach sadzić płycej, bez wkopywania obrzeży.',c:'#4a6e36',z:'Ogród frontowy'},
 sciezka:{n:'Ścieżka z płyt',l:'płyty 60 × 60 cm w trawie',d:'Przejście północną stroną domu z frontu do ogrodu za domem.',c:'#bdb6a8',z:'Pas cienia (północ)'},
 annab:{n:'Hortensja krzewiasta „Annabelle”',l:'Hydrangea arborescens',d:'Rośnie dobrze w cieniu północnej ściany; posadzona w zachodniej części pasa, z dala od przyłączy. Duże białe kule kwiatów od czerwca do września, zimą przycinana nisko.',c:'#f4f6ee',z:'Pas cienia (północ)'},
-funkia:{n:'Funkie',l:'Hosta, odmiany niebieskolistne',d:'Byliny liściowe na cień, obwódka wzdłuż ścieżki.',c:'#5f8f8a',z:'Pas cienia (północ)'},
 papr:{n:'Nerecznica samcza',l:'Dryopteris filix-mas',d:'Paproć na najciemniejsze miejsce przy płocie; nie wymaga pielęgnacji.',c:'#2f5a2a',z:'Pas cienia (północ)'},
 taras:{n:'Taras drewniany',l:'ok. 3,8 × 7,6 m',d:'Przy zachodniej ścianie domu; słońce od południa do wieczora.',c:'#a2754a',z:'Ogród za domem'},
 grab:{n:'Żywopłot z grabu',l:'Carpinus betulus',d:'Formowany na 1,6–1,8 m wzdłuż granicy z działką 530/43. Daje prywatność przez cały rok i dobrze znosi cięcie.',c:'#4a6e36',z:'Ogród za domem'},
@@ -254,14 +251,12 @@ cards(g,k,Math.round(520*r*r/3),r*.42,ell(0,th+r*.92,0,r*1.12,r*1.0,r*1.12));g.p
 function bush(w,v,r,k,sy=.8){const g=new T.Group();for(const [x,z,rr,y] of [[0,0,r*.8,r*sy*.85],[r*.45,r*.2,r*.6,r*sy*.6],[-r*.4,-r*.25,r*.62,r*sy*.62],[r*.1,-r*.5,r*.55,r*sy*.55],[-r*.2,r*.45,r*.55,r*sy*.7]]){const m=new T.Mesh(blob(rr,bo++,1),M(k));m.position.set(x,y,z);m.scale.y=sy;m.castShadow=true;m.receiveShadow=true;m.userData.k=k;pick.push(m);g.add(m);}cards(g,k,Math.round(260*r*r),r*.38,ell(0,r*sy*.72,0,r*1.08,r*sy*.95,r*1.08));g.position.copy(V(w,v));g.rotation.y=bo;scene.add(g);counts[k]=(counts[k]||0)+1;}
 let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 function bed(w1,v1,w2,v2,n,r,k,cone){const soil=flat([[w1,v1],[w2,v1],[w2,v2],[w1,v2]],new T.MeshLambertMaterial({color:'#ffffff',map:tx(soilT,.5,.5)}),0.025);soil.receiveShadow=true;scene.add(soil);for(let i=0;i<n;i++){const w=w1+(w2-w1)*rnd(),v=v1+(v2-v1)*rnd();const g=cone?new T.ConeGeometry(r,r*2.4,6):blob(r*(0.6+rnd()*.4),bo++,1);const m=new T.Mesh(g,M(k));m.position.copy(V(w,v,cone?r*1.2:r*.7));add(m,k);}counts[k]=(counts[k]||0)+n;}
-rect(0,0.3,7.95,3.6,'podjazd',0.02);rect(5.6,3.6,9.6,5.64,'podjazd',0.021);counts.podjazd=1;mats.podjazd.color.set('#ffffff');mats.podjazd.map=tx(paveT,.8,.8);
-hedge(3.3,4.9,3.3,8.4,1.1,0.6,'grabN');counts.grabN=1;
-tree(7.0,7.35,3.3,1.0,'swida');
-bed(4.0,9.6,8.8,10.6,16,.3,'lawF');
-for(const [w,v] of [[9.05,6.5],[9.05,7.35],[9.0,8.0]])bush(w,v,.36,'rozpl',1.1);
+rect(0,0.3,7.95,6.04,'podjazd',0.02);rect(7.95,3.96,9.6,5.64,'podjazd',0.021);counts.podjazd=1;mats.podjazd.color.set('#ffffff');mats.podjazd.map=tx(paveT,.8,.8);
+rect(8.8,6.04,9.6,8.9,'odboj',0.022);rect(9.6,8.1,21.95,8.9,'odboj',0.022);rect(21.15,6.4,22.65,7.2,'odboj',0.022);rect(21.15,7.2,21.95,8.1,'odboj',0.022);counts.odboj=1;mats.odboj.color.set('#ffffff');mats.odboj.map=tx(paveT,.8,.8);
+hedge(3.3,6.4,3.3,13.1,1.1,0.6,'grabN');counts.grabN=1;
 for(let w=10.2;w<23.5;w+=1.15){const m=new T.Mesh(new T.BoxGeometry(.6,.05,.6),M('sciezka'));m.position.copy(V(w,9.3,.03));add(m,'sciezka');}counts.sciezka=1;
 for(const w of [16.6,18.4,20.2])bush(w,12.4,.75,'annab');
-bed(10,10.2,21,11.1,12,.34,'funkia');
+
 for(const [w,v] of [[10.6,12.8],[11.8,12.9],[12.9,12.8]])bush(w,v,.45,'papr',1.2);
 rect(22.65,0.3,26.45,7.9,'taras',0,.16);mats.taras.color.set('#ffffff');mats.taras.map=tx(deckT,.5,.25);
 hedge(26.9,0.5,51.6,0.5,1.8,0.8,'grab');
@@ -306,7 +301,7 @@ ren.setAnimationLoop(()=>{ctl.update();ren.render(scene,cam);});
 window._show=show;
 }
 const zones={};Object.entries(C).forEach(([k,p])=>{if(p.z==='Zabudowa'||k==='dach')return;(zones[p.z]=zones[p.z]||[]).push(k);});
-const unit=k=>['podjazd','sciezka','taras','grabN','grab','woda','gaz','prad','zk'].includes(k)?'':(['lawF','funkia','lawenda','jezowka','szalwia'].includes(k)?'rabata':'szt.');
+const unit=k=>['podjazd','odboj','sciezka','taras','grabN','grab','woda','gaz','prad','zk'].includes(k)?'':(['lawF','funkia','lawenda','jezowka','szalwia'].includes(k)?'rabata':'szt.');
 document.getElementById('zones').innerHTML=Object.entries(zones).map(([z,ks])=>'<div class="card"><h2>'+esc(z)+'</h2><ul>'+ks.map(k=>{const u=unit(k);const n=counts[k]||0;const t=u==='szt.'?n+' szt.':(u==='rabata'?'rabata':'');return '<li><button data-k="'+esc(k)+'"><span class="dot" style="background:'+esc(C[k].c)+'"></span><span>'+esc(C[k].n)+'</span><span class="cnt">'+esc(t)+'</span></button></li>';}).join('')+'</ul></div>').join('');
 document.getElementById('zones').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;if(window._show)window._show(b.dataset.k);fig.scrollIntoView({behavior:'smooth',block:'center'});});
 }
