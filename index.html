@@ -92,9 +92,12 @@ dom:{n:'Dom – połowa bliźniaka',l:'budynek mieszkalny, dz. 530/34',d:'Odtwor
 sasiad:{n:'Sąsiedni bliźniak',l:'dz. 530/31 i kolejna, poglądowo',d:'Budynek sąsiadów od północy, pokazany dla kontekstu w takim samym wykonaniu jak dom.',c:'#f3f1ec',z:'Zabudowa'},
 domN:{n:'Druga połowa bliźniaka',l:'dz. 530/43 (nr 94)',d:'Sąsiednia połowa budynku – pokazana dla kontekstu.',c:'#e2ddd2',z:'Zabudowa'},
 dach:{n:'Dach',l:'dachówka grafitowa',d:'Dach dwuspadowy z lukarną od frontu i lukarną z balkonem od ogrodu, wg zdjęć; wysokość orientacyjna.',c:'#3b3f45',z:'Zabudowa'},
+kosz:{n:'Miejsce na kosze na śmieci',l:'osłona z paneli ogrodzeniowych, podłoga z kostki',d:'Ok. 2,1 × 2,1 m w narożniku przy drodze i ogrodzeniu od północy, na 3–4 pojemniki. Panele w kolorze ogrodzenia, od strony drogi furtka do wystawiania koszy, od ogrodu wejście ze ścieżki z płyt. Pod spodem biegnie kabel i kolektor kanalizacji, a tuż obok jest studzienka – podłoga z kostki na podsypce, słupki bez głębokich fundamentów, właz studzienki musi zostać dostępny.',c:'#3a3e44',z:'Ogród frontowy'},
+plyty:{n:'Ścieżka z płyt w trawniku',l:'płyty ok. 60 × 45 cm',d:'Od narożnika domu przy wejściu, ukośnie przez trawnik do miejsca na kosze.',c:'#c9c4b8',z:'Ogród frontowy'},
+stopien:{n:'Stopień przed wejściem',l:'ok. 15 cm, na całą szerokość wnęki',d:'Stopień przed wnęką wejściową, od ściany garażu do słupa; posadzka we wnęce na tej samej wysokości.',c:'#b9b6b0',z:'Ogród frontowy'},
 podjazd:{n:'Podjazd i dojście',l:'kostka betonowa, szara',d:'Jedna utwardzona powierzchnia od drogi 6044 do garażu i wejścia: od granicy z działką 530/43 do linii słupa przy wejściu (ok. 5,7 m szerokości).',c:'#a9a8a3',z:'Ogród frontowy'},
 odboj:{n:'Odbojówka z kostki',l:'pas szer. 80 cm wzdłuż ścian',d:'Wzdłuż frontowej ściany z oknem i całej bocznej (północnej) ściany domu. Odprowadza wodę od fundamentu, chroni elewację przed zachlapaniem i służy jako przejście bokiem domu do ogrodu (zamiast ścieżki z płyt).',c:'#a9a8a3',z:'Pas cienia (północ)'},
-grabN:{n:'Niski żywopłot z grabu',l:'Carpinus betulus',d:'Formowany na ok. 1,1 m tuż przy drodze, od kostki przy wejściu do ogrodzenia z sąsiadem z północy, ok. 1,3 m od granicy. Rośnie między kablem energetycznym (ok. 0,75 m) a kolektorem kanalizacji (ok. 0,7 m) i przecina przyłącze gazu: sadzić płycej, bez wkopywania obrzeży, a przed kopaniem wytyczyć sieci.',c:'#4a6e36',z:'Ogród frontowy'},
+grabN:{n:'Niski żywopłot z grabu',l:'Carpinus betulus',d:'Formowany na ok. 1,1 m tuż przy granicy z drogą, na linii kabla energetycznego, od kostki przy wejściu do miejsca na kosze. Kabel leży płytko (zwykle ok. 0,7 m), więc dołki kopać ręcznie i płytko, po wcześniejszym wytyczeniu kabla w terenie; przecina też przyłącze gazu.',c:'#4a6e36',z:'Ogród frontowy'},
 annab:{n:'Hortensja krzewiasta „Annabelle”',l:'Hydrangea arborescens',d:'Rośnie dobrze w cieniu północnej ściany; posadzona w zachodniej części pasa, z dala od przyłączy. Duże białe kule kwiatów od czerwca do września, zimą przycinana nisko.',c:'#f4f6ee',z:'Pas cienia (północ)'},
 papr:{n:'Nerecznica samcza',l:'Dryopteris filix-mas',d:'Paproć na najciemniejsze miejsce przy płocie; nie wymaga pielęgnacji.',c:'#2f5a2a',z:'Pas cienia (północ)'},
 taras:{n:'Taras drewniany',l:'ok. 3,8 × 7,6 m',d:'Przy zachodniej ścianie domu; słońce od południa do wieczora.',c:'#a2754a',z:'Ogród za domem'},
@@ -252,7 +255,16 @@ let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 function bed(w1,v1,w2,v2,n,r,k,cone){const soil=flat([[w1,v1],[w2,v1],[w2,v2],[w1,v2]],new T.MeshLambertMaterial({color:'#ffffff',map:tx(soilT,.5,.5)}),0.025);soil.receiveShadow=true;scene.add(soil);for(let i=0;i<n;i++){const w=w1+(w2-w1)*rnd(),v=v1+(v2-v1)*rnd();const g=cone?new T.ConeGeometry(r,r*2.4,6):blob(r*(0.6+rnd()*.4),bo++,1);const m=new T.Mesh(g,M(k));m.position.copy(V(w,v,cone?r*1.2:r*.7));add(m,k);}counts[k]=(counts[k]||0)+n;}
 rect(0,0.3,7.95,6.04,'podjazd',0.02);rect(7.95,3.96,9.6,5.64,'podjazd',0.021);counts.podjazd=1;mats.podjazd.color.set('#ffffff');mats.podjazd.map=tx(paveT,.8,.8);
 rect(8.8,6.04,9.6,8.9,'odboj',0.022);rect(9.6,8.1,21.95,8.9,'odboj',0.022);rect(21.15,6.4,22.65,7.2,'odboj',0.022);rect(21.15,7.2,21.95,8.1,'odboj',0.022);counts.odboj=1;mats.odboj.color.set('#ffffff');mats.odboj.map=tx(paveT,.8,.8);
-hedge(1.3,6.4,1.3,13.1,1.1,0.6,'grabN');counts.grabN=1;
+hedge(0.55,6.4,0.55,11.05,1.1,0.6,'grabN');
+{const mStep=new T.MeshLambertMaterial({color:'#ffffff',map:tx(paveT,1.5,.5)});bx(7.55,7.95,3.9,6.04,0,0.16,mStep,'stopien');bx(7.95,9.6,3.96,5.64,0,0.16,mStep,'stopien');counts.stopien=1;
+const fl=flat([[0.15,11.3],[2.25,11.3],[2.25,13.42],[0.15,13.42]],new T.MeshLambertMaterial({color:'#ffffff',map:tx(paveT,.8,.8)}),0.025);add(fl,'kosz');
+const pc=document.createElement('canvas');pc.width=pc.height=64;{const x=pc.getContext('2d');x.fillStyle='#3a3e44';for(let i=0;i<64;i+=8)x.fillRect(i,0,3,64);for(let j=0;j<64;j+=16)x.fillRect(0,j,64,3);x.fillRect(0,28,64,6);}
+const pt=new T.CanvasTexture(pc);pt.wrapS=pt.wrapT=T.RepeatWrapping;pt.encoding=T.sRGBEncoding;
+function panel(a,b,h,gate){const A=V(a[0],a[1]),B=V(b[0],b[1]);const L=A.distanceTo(B);const t=pt.clone();t.needsUpdate=true;t.repeat.set(L/0.2,h/0.4);const m=new T.Mesh(new T.PlaneGeometry(L,h),new T.MeshLambertMaterial({color:gate?'#4a4f56':'#ffffff',map:t,transparent:true,alphaTest:.4,side:T.DoubleSide}));m.position.copy(A.clone().add(B).multiplyScalar(.5));m.position.y=h/2+.05;m.rotation.y=-Math.atan2(B.z-A.z,B.x-A.x);m.castShadow=true;m.userData.k='kosz';pick.push(m);scene.add(m);}
+const H=1.4;panel([0.15,11.3],[2.25,11.3],H);panel([2.25,11.3],[2.25,12.0],H);panel([2.25,12.9],[2.25,13.42],H);panel([0.15,11.3],[0.15,13.42],H,true);
+for(const [w,v] of [[0.15,11.3],[2.25,11.3],[2.25,12.0],[2.25,12.9],[2.25,13.42],[0.15,13.42]])bx(w-.03,w+.03,v-.03,v+.03,0,H+.08,new T.MeshLambertMaterial({color:'#3a3e44'}),'kosz');counts.kosz=1;
+const mP=new T.MeshLambertMaterial({color:'#c9c4b8'});const P0=[8.2,6.7],P1=[2.8,12.45];const n=9;const ang=-Math.atan2(-(P1[1]-P0[1]),-(P1[0]-P0[0]));
+for(let i=0;i<n;i++){const f=i/(n-1);const w=P0[0]+(P1[0]-P0[0])*f,v=P0[1]+(P1[1]-P0[1])*f;const st=new T.Mesh(new T.BoxGeometry(.45,.05,.6),mP);st.position.copy(V(w,v,.03));st.rotation.y=ang;st.receiveShadow=true;st.userData.k='plyty';pick.push(st);scene.add(st);}counts.plyty=1;}counts.grabN=1;
 for(const w of [16.6,18.4,20.2])bush(w,12.4,.75,'annab');
 
 for(const [w,v] of [[10.6,12.8],[11.8,12.9],[12.9,12.8]])bush(w,v,.45,'papr',1.2);
@@ -299,7 +311,7 @@ ren.setAnimationLoop(()=>{ctl.update();ren.render(scene,cam);});
 window._show=show;
 }
 const zones={};Object.entries(C).forEach(([k,p])=>{if(p.z==='Zabudowa'||k==='dach')return;(zones[p.z]=zones[p.z]||[]).push(k);});
-const unit=k=>['podjazd','odboj','sciezka','taras','grabN','grab','woda','gaz','prad','zk'].includes(k)?'':(['lawF','funkia','lawenda','jezowka','szalwia'].includes(k)?'rabata':'szt.');
+const unit=k=>['podjazd','odboj','kosz','plyty','stopien','sciezka','taras','grabN','grab','woda','gaz','prad','zk'].includes(k)?'':(['lawF','funkia','lawenda','jezowka','szalwia'].includes(k)?'rabata':'szt.');
 document.getElementById('zones').innerHTML=Object.entries(zones).map(([z,ks])=>'<div class="card"><h2>'+esc(z)+'</h2><ul>'+ks.map(k=>{const u=unit(k);const n=counts[k]||0;const t=u==='szt.'?n+' szt.':(u==='rabata'?'rabata':'');return '<li><button data-k="'+esc(k)+'"><span class="dot" style="background:'+esc(C[k].c)+'"></span><span>'+esc(C[k].n)+'</span><span class="cnt">'+esc(t)+'</span></button></li>';}).join('')+'</ul></div>').join('');
 document.getElementById('zones').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;if(window._show)window._show(b.dataset.k);fig.scrollIntoView({behavior:'smooth',block:'center'});});
 }
