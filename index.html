@@ -63,7 +63,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 <button id="vnet" aria-pressed="true">Przyłącza</button>
 <button id="vnight" aria-pressed="false">Noc</button>
 </div>
-<p class="small" style="margin:.8em 0 0">Słońce ustawione jak w letnie popołudnie (od południowego zachodu). Strzałka N pokazuje północ: działka jest obrócona o ok. 12° względem osi północ–południe.</p>
+<p class="small" style="margin:.8em 0 0">Przycisk „Noc” pokazuje oświetlenie ogrodu po zmroku. Słońce ustawione jak w letnie popołudnie (od południowego zachodu). Strzałka N pokazuje północ: działka jest obrócona o ok. 12° względem osi północ–południe.</p>
 </div>
 </div>
 </section>
@@ -100,6 +100,11 @@ obrz:{n:'Obrzeże z kostki dla kosiarki',l:'kostka brukowa, szer. ok. 12 cm, ró
 plot:{n:'Ogrodzenie z paneli',l:'panele 3D, grafit, wys. ok. 1,5 m',d:'Na granicy z działką 530/43 od drogi do frontu domu i od tyłu domu do końca działki (przed żywopłotem od strony sąsiada), a od strony drogi przed żywopłotem, od furtki do miejsca na kosze. Ten sam typ paneli co brama, furtka i ogrodzenie sąsiadów.',c:'#3a3e44',z:'Ogród frontowy'},
 dojscie:{n:'Dojście od furtki do drzwi',l:'kostka w ciemniejszym kolorze, szer. ok. 1 m',d:'Pas ciemniejszej kostki od furtki na wprost do stopnia i drzwi wejściowych, wyróżniony w powierzchni podjazdu; stopień i posadzka we wnęce w tym samym kolorze.',c:'#8a8784',z:'Ogród frontowy'},
 brama:{n:'Brama dwuskrzydłowa i furtka',l:'panele ogrodzeniowe, grafit',d:'Brama ok. 3,6 m (2 × 1,8 m) na wjeździe do garażu, między złączem kablowym a furtką, i furtka ok. 1,0 m na wprost drzwi wejściowych, w linii granicy z drogą, w kolorze ogrodzenia. Skrzydła otwierane do środka działki.',c:'#3a3e44',z:'Ogród frontowy'},
+l_kink:{n:'Kinkiety przy odbojówce',l:'niskie oprawy ścienne LED, grafit, 3000 K, IP65',d:'Trzy małe oprawy na bocznej ścianie domu, ok. 40 cm nad odbojówką, co ok. 3,5 m. Świecą tylko w dół, na kostkę i skraj trawnika – oświetlają przejście do ogrodu, nie rażą sąsiadów.',c:'#3a3e44',z:'Oświetlenie'},
+l_taras:{n:'Oczka LED w zadaszeniu tarasu',l:'wpuszczane downlighty, 3000 K, ściemnialne',d:'Trzy oprawy w belce zadaszenia nad tarasem, świecące w dół. Na ściemniaczu – jasno przy kolacji, nastrojowo wieczorem.',c:'#3a3e44',z:'Oświetlenie'},
+l_drzewo:{n:'Reflektory pod drzewa',l:'reflektory na szpicy, wąski strumień, 2700 K',d:'Podświetlenie od dołu wiśni przy tarasie oraz jabłoni i gruszy w sadzie – korony świecą na tle ciemnego ogrodu i dają głębię widoku z salonu.',c:'#3a3e44',z:'Oświetlenie'},
+l_zyw:{n:'Podświetlenie żywopłotu',l:'reflektory na szpicy przy obrzeżu, 2700 K',d:'Dwa reflektory przy obrzeżu od strony trawnika, oświetlające ścianę żywopłotu od dołu. Stoją na linii obrzeża, więc nie przeszkadzają kosiarce.',c:'#3a3e44',z:'Oświetlenie'},
+l_rab:{n:'Słupki w rabacie',l:'słupki LED 30 cm, światło rozproszone, 2700 K',d:'Dwa niskie słupki w rabacie bylinowej przy krzewach – miękkie światło na lawendę, jeżówki i szałwię.',c:'#3a3e44',z:'Oświetlenie'},
 lampa:{n:'Lampa ogrodowa – słupek 50 cm',l:'Masterled Rio 2: LED 6 W, 762 lm, 4000 K, IP44, czarna',d:'Trzy słupki wzdłuż podjazdu, przy ogrodzeniu z sąsiadem, co ok. 2,5 m. Światło neutralnie białe, skierowane w dół i na podjazd (kąt 90°). Włącz widok nocny przyciskiem „Noc”, żeby zobaczyć, jak oświetlają podjazd.',c:'#1d1f22',z:'Ogród frontowy'},
 podjazd:{n:'Podjazd i dojście',l:'kostka betonowa, szara',d:'Jedna utwardzona powierzchnia od drogi 6044 do garażu i wejścia: od granicy z działką 530/43 do linii słupa przy wejściu (ok. 5,7 m szerokości).',c:'#a9a8a3',z:'Ogród frontowy'},
 odboj:{n:'Odbojówka z kostki',l:'pas szer. 80 cm wzdłuż ścian',d:'Wzdłuż frontowej ściany z oknem i całej bocznej (północnej) ściany domu. Odprowadza wodę od fundamentu, chroni elewację przed zachlapaniem i służy jako przejście bokiem domu do ogrodu (zamiast ścieżki z płyt).',c:'#a9a8a3',z:'Pas cienia (północ)'},
@@ -330,14 +335,27 @@ const ctr=V(27,3.5);
 function view(top){if(top==='pd'){cam.position.copy(V(-4.5,4.2,1.65));ctl.target.copy(V(10,4.2,3.6));}else if(top==='gd'){cam.position.copy(V(42.5,1.6,1.7));ctl.target.copy(V(20,4.6,3.3));}else if(top==='fr'){cam.position.copy(V(-13,-9,17));ctl.target.copy(V(6,6));}else{if(top){cam.position.set(ctr.x,78,ctr.z+0.01);}else{cam.position.copy(V(30,-38,50));}ctl.target.copy(ctr);}ctl.update();
 document.getElementById('v3d').setAttribute('aria-pressed',!top);document.getElementById('vtop').setAttribute('aria-pressed',top===true);document.getElementById('vfr').setAttribute('aria-pressed',top==='fr');document.getElementById('vgd').setAttribute('aria-pressed',top==='gd');document.getElementById('vpd').setAttribute('aria-pressed',top==='pd');}
 document.getElementById('v3d').onclick=()=>view(false);document.getElementById('vtop').onclick=()=>view(true);document.getElementById('vfr').onclick=()=>view('fr');document.getElementById('vgd').onclick=()=>view('gd');document.getElementById('vpd').onclick=()=>view('pd');
-const lampM=new T.MeshLambertMaterial({color:'#1d1f22'}),lampG=new T.MeshBasicMaterial({color:'#c9ced2'});const spots=[];
+let _mf2=null;const mF2=()=>_mf2||(_mf2=new T.MeshLambertMaterial({color:'#2e3136'}));const lampM=new T.MeshLambertMaterial({color:'#1d1f22'}),lampG=new T.MeshBasicMaterial({color:'#c9ced2'});const spots=[];
 for(const w of [1.6,4.1,6.6]){bx(w-.065,w+.065,.18,.225,0,.5,lampM,'lampa');const pg=new T.Mesh(new T.BoxGeometry(.1,.11,.01),lampG);pg.position.copy(V(w,.229,.415));pg.userData.k='lampa';pick.push(pg);scene.add(pg);
 const sp=new T.SpotLight('#ffefd8',0,5,Math.PI/2.9,.85,2);sp.position.copy(V(w,.3,.42));sp.target.position.copy(V(w,2.6,0));scene.add(sp,sp.target);spots.push(sp);}counts.lampa=3;
+const warmG=new T.MeshBasicMaterial({color:'#9a9ea2'});const glow=[lampG,warmG];const nl=[];
+function addSpot(col,I,dist,ang,pen,p,t){const sp=new T.SpotLight(col,I,dist,ang,pen,2);sp.position.copy(p);sp.target.position.copy(t);sp.visible=false;sp.userData.I=I;scene.add(sp,sp.target);nl.push(sp);}
+const W='#ffd9a8',W27='#ffcb8a';
+for(const w of [11.2,14.8,18.4]){bx(w-.06,w+.06,8.1,8.17,.36,.5,mF2(),'l_kink');const g=new T.Mesh(new T.BoxGeometry(.1,.02,.06),warmG);g.position.copy(V(w,8.14,.355));g.userData.k='l_kink';pick.push(g);scene.add(g);addSpot(W,5,3.2,Math.PI/2.3,.9,V(w,8.2,.4),V(w,9.0,0));}
+counts.l_kink=3;
+for(const v of [2.5,4.9,7.3]){const g=new T.Mesh(new T.CylinderGeometry(.06,.06,.03,16),warmG);g.position.copy(V(25.3,v,2.6));g.userData.k='l_taras';pick.push(g);scene.add(g);addSpot(W,4,4,Math.PI/3,.9,V(25.3,v,2.55),V(25.3,v,0));}
+counts.l_taras=3;
+function spike(w,v,k,tw,tv,ty,I,ang,dist){const m=new T.Mesh(new T.CylinderGeometry(.045,.055,.14,12),mF2());m.position.copy(V(w,v,.08));m.userData.k=k;pick.push(m);scene.add(m);const g=new T.Mesh(new T.CircleGeometry(.04,12),warmG);g.position.copy(V(w,v,.155));g.rotation.x=-Math.PI/2;g.userData.k=k;pick.push(g);scene.add(g);addSpot(W27,I,dist,ang,.6,V(w,v,.18),V(tw,tv,ty));}
+spike(28.7,6.4,'l_drzewo',29.6,7.4,3.6,6,Math.PI/6,8);spike(44.6,3.0,'l_drzewo',45.6,3.8,2.6,9,Math.PI/6,6);spike(48.4,5.8,'l_drzewo',49.4,6.6,3.0,9,Math.PI/6,6);counts.l_drzewo=3;
+spike(31.5,1.05,'l_zyw',31.5,0.6,1.6,4,Math.PI/4.2,4);spike(37.5,1.05,'l_zyw',37.5,0.6,1.6,4,Math.PI/4.2,4);counts.l_zyw=2;
+for(const w of [27.5,34.5]){bx(w-.04,w+.04,10.66,10.74,0,.3,mF2(),'l_rab');const g=new T.Mesh(new T.CylinderGeometry(.045,.045,.05,12),warmG);g.position.copy(V(w,10.7,.27));g.userData.k='l_rab';pick.push(g);scene.add(g);const pl=new T.PointLight(W27,0,2.4,2);pl.position.copy(V(w,10.7,.35));pl.visible=false;pl.userData.I=1.6;scene.add(pl);nl.push(pl);}
+counts.l_rab=2;
+spots.forEach(p=>{p.visible=false;p.userData.I=4;nl.push(p);});
 const vn=document.getElementById('vnight');let night=false;
 function setNight(on){night=on;vn.setAttribute('aria-pressed',on);vn.textContent=on?'Dzień':'Noc';
 scene.background=on?window._skyNight:window._skyDay;scene.fog.color.set(on?'#0d1424':'#dfe7ec').convertSRGBToLinear();
 sun.intensity=on?0.04:1.9;hemi.intensity=on?0.16:0.75;hemi.color.set(on?'#5a6f9c':'#d6e6ff').convertSRGBToLinear();
-spots.forEach(p=>p.intensity=on?4:0);lampG.color.set(on?'#fff6e8':'#c9ced2');if(!on)lampG.color.convertSRGBToLinear();
+nl.forEach(p=>{p.visible=on;p.intensity=on?p.userData.I:0;});lampG.color.set(on?'#fff6e8':'#c9ced2');if(!on)lampG.color.convertSRGBToLinear();warmG.color.set(on?'#ffe0b0':'#9a9ea2');if(!on)warmG.color.convertSRGBToLinear();
 mGlass.emissive.set(on?'#2a1d0b':'#000000').convertSRGBToLinear();ren.toneMappingExposure=on?1.25:1.05;}
 vn.onclick=()=>setNight(!night);
 const nb2=document.getElementById('vnet');nb2.onclick=()=>{const on=nb2.getAttribute('aria-pressed')!=='true';nb2.setAttribute('aria-pressed',on);nets.forEach(n=>n.visible=on);};
