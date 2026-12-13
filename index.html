@@ -61,6 +61,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 <button id="vpd" aria-pressed="false">Przód domu</button>
 <button id="vlab" aria-pressed="false">Podpisy</button>
 <button id="vnet" aria-pressed="true">Przyłącza</button>
+<button id="vnight" aria-pressed="false">Noc</button>
 </div>
 <p class="small" style="margin:.8em 0 0">Słońce ustawione jak w letnie popołudnie (od południowego zachodu). Strzałka N pokazuje północ: działka jest obrócona o ok. 12° względem osi północ–południe.</p>
 </div>
@@ -99,6 +100,7 @@ obrz:{n:'Obrzeże z kostki dla kosiarki',l:'kostka brukowa, szer. ok. 12 cm, ró
 plot:{n:'Ogrodzenie z paneli',l:'panele 3D, grafit, wys. ok. 1,5 m',d:'Na granicy z działką 530/43 od drogi do frontu domu i od tyłu domu do końca działki (przed żywopłotem od strony sąsiada), a od strony drogi przed żywopłotem, od furtki do miejsca na kosze. Ten sam typ paneli co brama, furtka i ogrodzenie sąsiadów.',c:'#3a3e44',z:'Ogród frontowy'},
 dojscie:{n:'Dojście od furtki do drzwi',l:'kostka w ciemniejszym kolorze, szer. ok. 1 m',d:'Pas ciemniejszej kostki od furtki na wprost do stopnia i drzwi wejściowych, wyróżniony w powierzchni podjazdu; stopień i posadzka we wnęce w tym samym kolorze.',c:'#8a8784',z:'Ogród frontowy'},
 brama:{n:'Brama dwuskrzydłowa i furtka',l:'panele ogrodzeniowe, grafit',d:'Brama ok. 3,6 m (2 × 1,8 m) na wjeździe do garażu, między złączem kablowym a furtką, i furtka ok. 1,0 m na wprost drzwi wejściowych, w linii granicy z drogą, w kolorze ogrodzenia. Skrzydła otwierane do środka działki.',c:'#3a3e44',z:'Ogród frontowy'},
+lampa:{n:'Lampa ogrodowa – słupek 50 cm',l:'Masterled Rio 2: LED 6 W, 762 lm, 4000 K, IP44, czarna',d:'Trzy słupki wzdłuż podjazdu, przy ogrodzeniu z sąsiadem, co ok. 2,5 m. Światło neutralnie białe, skierowane w dół i na podjazd (kąt 90°). Włącz widok nocny przyciskiem „Noc”, żeby zobaczyć, jak oświetlają podjazd.',c:'#1d1f22',z:'Ogród frontowy'},
 podjazd:{n:'Podjazd i dojście',l:'kostka betonowa, szara',d:'Jedna utwardzona powierzchnia od drogi 6044 do garażu i wejścia: od granicy z działką 530/43 do linii słupa przy wejściu (ok. 5,7 m szerokości).',c:'#a9a8a3',z:'Ogród frontowy'},
 odboj:{n:'Odbojówka z kostki',l:'pas szer. 80 cm wzdłuż ścian',d:'Wzdłuż frontowej ściany z oknem i całej bocznej (północnej) ściany domu. Odprowadza wodę od fundamentu, chroni elewację przed zachlapaniem i służy jako przejście bokiem domu do ogrodu (zamiast ścieżki z płyt).',c:'#a9a8a3',z:'Pas cienia (północ)'},
 grabN:{n:'Niski żywopłot z grabu',l:'Carpinus betulus',d:'Formowany na ok. 1,1 m tuż przy granicy z drogą, na linii kabla energetycznego, od kostki przy wejściu do miejsca na kosze. Kabel leży płytko (zwykle ok. 0,7 m), więc dołki kopać ręcznie i płytko, po wcześniejszym wytyczeniu kabla w terenie; przecina też przyłącze gazu.',c:'#4a6e36',z:'Ogród frontowy'},
@@ -155,7 +157,8 @@ const counts={};
 if(!window.THREE){document.getElementById('load').textContent='Nie udało się wczytać biblioteki 3D. Odśwież stronę.';}
 else{
 const T=THREE,scene=new T.Scene();
-{const c=document.createElement('canvas');c.width=4;c.height=256;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,'#7fa9d6');g.addColorStop(.55,'#bcd3e6');g.addColorStop(1,'#e9eef0');x.fillStyle=g;x.fillRect(0,0,4,256);const bt=new T.CanvasTexture(c);bt.encoding=T.sRGBEncoding;scene.background=bt;}
+{const c=document.createElement('canvas');c.width=4;c.height=256;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,'#7fa9d6');g.addColorStop(.55,'#bcd3e6');g.addColorStop(1,'#e9eef0');x.fillStyle=g;x.fillRect(0,0,4,256);const bt=new T.CanvasTexture(c);bt.encoding=T.sRGBEncoding;scene.background=bt;window._skyDay=bt;}
+{const c=document.createElement('canvas');c.width=4;c.height=256;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,'#05070d');g.addColorStop(.6,'#0d1424');g.addColorStop(1,'#1c2433');x.fillStyle=g;x.fillRect(0,0,4,256);const bn=new T.CanvasTexture(c);bn.encoding=T.sRGBEncoding;window._skyNight=bn;}
 scene.fog=new T.Fog('#dfe7ec',80,230);
 function ntex(base,cols,n,size,stretch){const c=document.createElement('canvas');c.width=c.height=size||256;const x=c.getContext('2d');x.fillStyle=base;x.fillRect(0,0,c.width,c.width);for(let i=0;i<n;i++){x.fillStyle=cols[(Math.random()*cols.length)|0];const r=Math.random()*1.8+.6;x.fillRect(Math.random()*c.width,Math.random()*c.width,r,r*(stretch||1));}const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.encoding=T.sRGBEncoding;t.anisotropy=8;return t;}
 function ptex(base,joint,cw,ch,size){const c=document.createElement('canvas');c.width=c.height=size||256;const x=c.getContext('2d');x.fillStyle=joint;x.fillRect(0,0,c.width,c.width);for(let y=0;y<c.width;y+=ch)for(let xx=((y/ch)%2)*cw/2-cw;xx<c.width;xx+=cw){const l=(Math.random()*16-8)|0;x.fillStyle=base(l);x.fillRect(xx+1.5,y+1.5,cw-3,ch-3);}for(let i=0;i<1500;i++){x.fillStyle='rgba(0,0,0,.06)';x.fillRect(Math.random()*c.width,Math.random()*c.width,1.5,1.5);}const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.encoding=T.sRGBEncoding;t.anisotropy=8;return t;}
@@ -171,23 +174,23 @@ fig.appendChild(ren.domElement);document.getElementById('load').remove();
 const cam=new T.PerspectiveCamera(42,1,0.5,400);
 const ctl=new T.OrbitControls(cam,ren.domElement);ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI/2.03;ctl.minDistance=3;ctl.maxDistance=140;
 const V=(w,v,y=0)=>new T.Vector3(-w,y,-v);
-scene.add(new T.HemisphereLight('#d6e6ff','#6b7a4a',0.75));
+const hemi=new T.HemisphereLight('#d6e6ff','#6b7a4a',0.75);scene.add(hemi);
 const sun=new T.DirectionalLight('#fff0d4',1.9);sun.position.copy(V(48,-22,34));sun.target.position.copy(V(27,4,0));
 sun.castShadow=true;sun.shadow.mapSize.set(4096,4096);Object.assign(sun.shadow.camera,{left:-60,right:60,top:60,bottom:-60,near:1,far:150});sun.shadow.bias=-0.0006;
 scene.add(sun,sun.target);
 const PL=['grabN','grab','swida','rozpl','lawF','annab','funkia','papr','wisnia','lilak','kalina','tawula','forsy','lawenda','jezowka','szalwia','jablon','grusza','sliwa'];
-const mats={};const M=k=>mats[k]||(mats[k]=(PL.includes(k)?(()=>{const lt=tx(leafT,4,3);return new T.MeshStandardMaterial({color:C[k].c,map:lt,bumpMap:lt,bumpScale:.04,roughness:.92,metalness:0});})():new T.MeshLambertMaterial({color:C[k]?C[k].c:k})));
+const mats={};const M=k=>mats[k]||(mats[k]=(PL.includes(k)?(()=>{const lt=tx(leafT,4,3);return new T.MeshStandardMaterial({color:C[k].c,map:lt,bumpMap:lt,bumpScale:.04,roughness:.92,metalness:0});})():new T.MeshPhongMaterial({color:C[k]?C[k].c:k,shininess:4,specular:'#111111'})));
 const pick=[];
 let PAR=null;function add(mesh,k,y){mesh.castShadow=true;mesh.receiveShadow=true;if(k){mesh.userData.k=k;pick.push(mesh);}(PAR||scene).add(mesh);return mesh;}
 function shapeOf(pts){const s=new T.Shape();pts.forEach(([w,v],i)=>i?s.lineTo(-w,v):s.moveTo(-w,v));return s;}
 function flat(pts,mat,y,h){const g=h?new T.ExtrudeGeometry(shapeOf(pts),{depth:h,bevelEnabled:false}):new T.ShapeGeometry(shapeOf(pts));g.rotateX(-Math.PI/2);const m=new T.Mesh(g,mat);m.position.y=y;return m;}
 function rect(w1,v1,w2,v2,k,y,h){counts[k]=(counts[k]||0)+1;return add(flat([[w1,v1],[w2,v1],[w2,v2],[w1,v2]],M(k),y,h),k);}
 const env=new T.Mesh(new T.PlaneGeometry(260,260),new T.MeshLambertMaterial({color:'#c9cfb4',map:tx(grassT,65,65)}));env.rotation.x=-Math.PI/2;env.position.set(-26,-0.05,-3);env.receiveShadow=true;scene.add(env);
-const road=flat([[-7,-40],[-1.7,-40],[-1.7,60],[-7,60]],new T.MeshLambertMaterial({color:'#ffffff',map:tx(asphT,.25,.25)}),-0.01);road.receiveShadow=true;scene.add(road);
-const walk=flat([[-1.6,-40],[0,-40],[0,60],[-1.6,60]],new T.MeshLambertMaterial({color:'#ffffff',map:tx(paveT,.45,.9)}),0.04);walk.receiveShadow=true;scene.add(walk);
+const road=flat([[-7,-40],[-1.7,-40],[-1.7,60],[-7,60]],new T.MeshPhongMaterial({color:'#ffffff',map:tx(asphT,.25,.25)}),-0.01);road.receiveShadow=true;scene.add(road);
+const walk=flat([[-1.6,-40],[0,-40],[0,60],[-1.6,60]],new T.MeshPhongMaterial({color:'#ffffff',map:tx(paveT,.45,.9)}),0.04);walk.receiveShadow=true;scene.add(walk);
 {const cb=new T.Mesh(new T.BoxGeometry(0.15,0.16,100),new T.MeshLambertMaterial({color:'#b7b5b0'}));cb.position.set(1.65,0.06,-10);cb.receiveShadow=true;scene.add(cb);}
 const plot=[[0,0],[0,13.51],[50.51,13.5],[53.01,1.04],[51.91,0.01],[22.66,0]];
-const lawn=flat(plot,new T.MeshLambertMaterial({color:'#ffffff',map:tx(grassT,.22,.22)}),0.01);lawn.receiveShadow=true;scene.add(lawn);
+const lawn=flat(plot,new T.MeshPhongMaterial({shininess:2,specular:'#0a0a0a',color:'#ffffff',map:tx(grassT,.22,.22)}),0.01);lawn.receiveShadow=true;scene.add(lawn);
 const nb=flat([[0,0],[51.91,0.01],[50.6,-13.4],[0,-13.5]],new T.MeshLambertMaterial({color:'#d8dcc8',map:tx(grassT,.22,.22)}),-0.02);nb.receiveShadow=true;scene.add(nb);
 const half=[[7.95,0],[7.95,3.9],[9.6,3.9],[9.6,8.1],[21.15,8.1],[21.15,6.4],[22.65,6.4],[22.65,0]];
 counts.dom=1;counts.domN=1;counts.dach=1;
@@ -261,7 +264,7 @@ function bed(w1,v1,w2,v2,n,r,k,cone){const soil=flat([[w1,v1],[w2,v1],[w2,v2],[w
 rect(0,0.3,7.95,6.04,'podjazd',0.02);rect(7.95,3.96,9.6,5.64,'podjazd',0.021);counts.podjazd=1;mats.podjazd.color.set('#ffffff');mats.podjazd.map=tx(paveT,.8,.8);
 rect(8.8,6.04,9.6,8.9,'odboj',0.022);rect(8.4,5.64,9.6,6.04,'odboj',0.022);rect(9.6,8.1,21.95,8.9,'odboj',0.022);rect(21.15,6.4,22.65,7.2,'odboj',0.022);rect(21.15,7.2,21.95,8.1,'odboj',0.022);counts.odboj=1;mats.odboj.color.set('#ffffff');mats.odboj.map=tx(paveT,.8,.8);
 hedge(0.55,6.4,0.55,11.05,1.1,0.6,'grabN');
-{const mStep=new T.MeshLambertMaterial({color:'#8a8784',map:tx(paveT,1.5,.5)});add(flat([[0,4.33],[7.55,4.33],[7.55,5.33],[0,5.33]],new T.MeshLambertMaterial({color:'#8a8784',map:tx(paveT,.8,.8)}),0.024),'dojscie');counts.dojscie=1;bx(7.35,7.95,3.9,6.24,0,0.16,mStep,'stopien');bx(7.35,9.6,6.04,6.44,0,0.16,mStep,'stopien');bx(8.4,9.6,5.64,6.04,0,0.16,mStep,'stopien');bx(7.95,9.6,3.96,5.64,0,0.16,mStep,'stopien');counts.stopien=1;
+{const mStep=new T.MeshPhongMaterial({color:'#8a8784',shininess:4,map:tx(paveT,1.5,.5)});add(flat([[0,4.33],[7.55,4.33],[7.55,5.33],[0,5.33]],new T.MeshPhongMaterial({shininess:4,specular:'#111111',color:'#8a8784',map:tx(paveT,.8,.8)}),0.024),'dojscie');counts.dojscie=1;bx(7.35,7.95,3.9,6.24,0,0.16,mStep,'stopien');bx(7.35,9.6,6.04,6.44,0,0.16,mStep,'stopien');bx(8.4,9.6,5.64,6.04,0,0.16,mStep,'stopien');bx(7.95,9.6,3.96,5.64,0,0.16,mStep,'stopien');counts.stopien=1;
 const fl=flat([[0.15,11.3],[2.25,11.3],[2.25,13.42],[0.15,13.42]],new T.MeshLambertMaterial({color:'#ffffff',map:tx(paveT,.8,.8)}),0.025);add(fl,'kosz');
 const pc=document.createElement('canvas');pc.width=pc.height=64;{const x=pc.getContext('2d');x.fillStyle='#3a3e44';for(let i=0;i<64;i+=8)x.fillRect(i,0,3,64);for(let j=0;j<64;j+=16)x.fillRect(0,j,64,3);x.fillRect(0,28,64,6);}
 const pt=new T.CanvasTexture(pc);pt.wrapS=pt.wrapT=T.RepeatWrapping;pt.encoding=T.sRGBEncoding;
@@ -327,6 +330,16 @@ const ctr=V(27,3.5);
 function view(top){if(top==='pd'){cam.position.copy(V(-4.5,4.2,1.65));ctl.target.copy(V(10,4.2,3.6));}else if(top==='gd'){cam.position.copy(V(42.5,1.6,1.7));ctl.target.copy(V(20,4.6,3.3));}else if(top==='fr'){cam.position.copy(V(-13,-9,17));ctl.target.copy(V(6,6));}else{if(top){cam.position.set(ctr.x,78,ctr.z+0.01);}else{cam.position.copy(V(30,-38,50));}ctl.target.copy(ctr);}ctl.update();
 document.getElementById('v3d').setAttribute('aria-pressed',!top);document.getElementById('vtop').setAttribute('aria-pressed',top===true);document.getElementById('vfr').setAttribute('aria-pressed',top==='fr');document.getElementById('vgd').setAttribute('aria-pressed',top==='gd');document.getElementById('vpd').setAttribute('aria-pressed',top==='pd');}
 document.getElementById('v3d').onclick=()=>view(false);document.getElementById('vtop').onclick=()=>view(true);document.getElementById('vfr').onclick=()=>view('fr');document.getElementById('vgd').onclick=()=>view('gd');document.getElementById('vpd').onclick=()=>view('pd');
+const lampM=new T.MeshLambertMaterial({color:'#1d1f22'}),lampG=new T.MeshBasicMaterial({color:'#c9ced2'});const spots=[];
+for(const w of [1.6,4.1,6.6]){bx(w-.065,w+.065,.18,.225,0,.5,lampM,'lampa');const pg=new T.Mesh(new T.BoxGeometry(.1,.11,.01),lampG);pg.position.copy(V(w,.229,.415));pg.userData.k='lampa';pick.push(pg);scene.add(pg);
+const sp=new T.SpotLight('#ffefd8',0,5,Math.PI/2.9,.85,2);sp.position.copy(V(w,.3,.42));sp.target.position.copy(V(w,2.6,0));scene.add(sp,sp.target);spots.push(sp);}counts.lampa=3;
+const vn=document.getElementById('vnight');let night=false;
+function setNight(on){night=on;vn.setAttribute('aria-pressed',on);vn.textContent=on?'Dzień':'Noc';
+scene.background=on?window._skyNight:window._skyDay;scene.fog.color.set(on?'#0d1424':'#dfe7ec').convertSRGBToLinear();
+sun.intensity=on?0.04:1.9;hemi.intensity=on?0.16:0.75;hemi.color.set(on?'#5a6f9c':'#d6e6ff').convertSRGBToLinear();
+spots.forEach(p=>p.intensity=on?4:0);lampG.color.set(on?'#fff6e8':'#c9ced2');if(!on)lampG.color.convertSRGBToLinear();
+mGlass.emissive.set(on?'#2a1d0b':'#000000').convertSRGBToLinear();ren.toneMappingExposure=on?1.25:1.05;}
+vn.onclick=()=>setNight(!night);
 const nb2=document.getElementById('vnet');nb2.onclick=()=>{const on=nb2.getAttribute('aria-pressed')!=='true';nb2.setAttribute('aria-pressed',on);nets.forEach(n=>n.visible=on);};
 const lb=document.getElementById('vlab');lb.onclick=()=>{const on=lb.getAttribute('aria-pressed')!=='true';lb.setAttribute('aria-pressed',on);labels.forEach(l=>l.visible=on);};
 scene.traverse(o=>{const ms=o.material?(Array.isArray(o.material)?o.material:[o.material]):[];for(const m of ms){if(m.userData.lin||m.toneMapped===false)continue;m.userData.lin=1;if(m.color)m.color.convertSRGBToLinear();if(m.specular)m.specular.convertSRGBToLinear();}});
