@@ -40,6 +40,7 @@ h1,h2{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;t
 button{font:600 15px Manrope,sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 button[aria-pressed=true]{background:var(--leaf);color:var(--bg);border-color:var(--leaf)}
 button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.dn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;font-size:16px;border:0;border-radius:14px;background:#1b2740;color:#f4f1e8;box-shadow:0 2px 0 #0d1526}.dn:hover{background:#24345a}.dn .i-sun{display:none}.dn[aria-pressed=true]{background:#f2c14e;color:#2b2208;box-shadow:0 2px 0 #b98d22}.dn[aria-pressed=true] .i-sun{display:block}.dn[aria-pressed=true] .i-moon{display:none}
 .small{font-size:13px;color:var(--mute)}
 .ph{margin:.2em 0 .8em}.ph img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:var(--line)}.ph figcaption{font-size:12px;color:var(--mute);margin-top:4px;line-height:1.35}.ph a,.phlink{color:var(--leaf)}.phlink{display:inline-block;margin:.2em 0 .6em;font-weight:600}
 @media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}.fig{height:60vh}}
@@ -52,6 +53,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 <p class="lat">albo pozycję w legendzie poniżej</p>
 <p>Każde drzewo, krzew, żywopłot, rabata i przyłącze ma opis, a rośliny także zdjęcie: co to jest i dlaczego znajduje się w tym miejscu.</p>
 </div>
+<button id="vnight" class="dn" aria-pressed="false"><svg class="i-moon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg><span>Pokaż oświetlenie nocą</span></button>
 <div class="card">
 <div class="btns">
 <button id="v3d" aria-pressed="true">Widok 3D</button>
@@ -61,9 +63,8 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 <button id="vpd" aria-pressed="false">Przód domu</button>
 <button id="vlab" aria-pressed="false">Podpisy</button>
 <button id="vnet" aria-pressed="true">Przyłącza</button>
-<button id="vnight" aria-pressed="false">Noc</button>
 </div>
-<p class="small" style="margin:.8em 0 0">Przycisk „Noc” pokazuje oświetlenie ogrodu po zmroku. Słońce ustawione jak w letnie popołudnie (od południowego zachodu). Strzałka N pokazuje północ: działka jest obrócona o ok. 12° względem osi północ–południe.</p>
+<p class="small" style="margin:.8em 0 0">Granatowy przycisk nad panelem pokazuje oświetlenie ogrodu po zmroku. Słońce ustawione jak w letnie popołudnie (od południowego zachodu). Strzałka N pokazuje północ: działka jest obrócona o ok. 12° względem osi północ–południe.</p>
 </div>
 </div>
 </section>
@@ -105,7 +106,7 @@ l_taras:{n:'Oczka LED w zadaszeniu tarasu',l:'wpuszczane downlighty, 3000 K, śc
 l_drzewo:{n:'Reflektory pod drzewa',l:'reflektory na szpicy, wąski strumień, 2700 K',d:'Podświetlenie od dołu wiśni przy tarasie oraz jabłoni i gruszy w sadzie – korony świecą na tle ciemnego ogrodu i dają głębię widoku z salonu.',c:'#3a3e44',z:'Oświetlenie'},
 l_zyw:{n:'Podświetlenie żywopłotu',l:'reflektory na szpicy przy obrzeżu, 2700 K',d:'Dwa reflektory przy obrzeżu od strony trawnika, oświetlające ścianę żywopłotu od dołu. Stoją na linii obrzeża, więc nie przeszkadzają kosiarce.',c:'#3a3e44',z:'Oświetlenie'},
 l_rab:{n:'Słupki w rabacie',l:'słupki LED 30 cm, światło rozproszone, 2700 K',d:'Dwa niskie słupki w rabacie bylinowej przy krzewach – miękkie światło na lawendę, jeżówki i szałwię.',c:'#3a3e44',z:'Oświetlenie'},
-lampa:{n:'Lampa ogrodowa – słupek 50 cm',l:'Masterled Rio 2: LED 6 W, 762 lm, 4000 K, IP44, czarna',d:'Trzy słupki wzdłuż podjazdu, przy ogrodzeniu z sąsiadem, co ok. 2,5 m. Światło neutralnie białe, skierowane w dół i na podjazd (kąt 90°). Włącz widok nocny przyciskiem „Noc”, żeby zobaczyć, jak oświetlają podjazd.',c:'#1d1f22',z:'Ogród frontowy'},
+lampa:{n:'Lampa ogrodowa – słupek 50 cm',l:'Masterled Rio 2: LED 6 W, 762 lm, 4000 K, IP44, czarna',d:'Trzy słupki wzdłuż podjazdu, przy ogrodzeniu z sąsiadem, co ok. 2,5 m. Światło neutralnie białe, skierowane w dół i na podjazd (kąt 90°). Włącz widok nocny przyciskiem „Pokaż oświetlenie nocą”, żeby zobaczyć, jak oświetlają podjazd.',c:'#1d1f22',z:'Ogród frontowy'},
 podjazd:{n:'Podjazd i dojście',l:'kostka betonowa, szara',d:'Jedna utwardzona powierzchnia od drogi 6044 do garażu i wejścia: od granicy z działką 530/43 do linii słupa przy wejściu (ok. 5,7 m szerokości).',c:'#a9a8a3',z:'Ogród frontowy'},
 odboj:{n:'Odbojówka z kostki',l:'pas szer. 80 cm wzdłuż ścian',d:'Wzdłuż frontowej ściany z oknem i całej bocznej (północnej) ściany domu. Odprowadza wodę od fundamentu, chroni elewację przed zachlapaniem i służy jako przejście bokiem domu do ogrodu (zamiast ścieżki z płyt).',c:'#a9a8a3',z:'Pas cienia (północ)'},
 grabN:{n:'Niski żywopłot z grabu',l:'Carpinus betulus',d:'Formowany na ok. 1,1 m tuż przy granicy z drogą, na linii kabla energetycznego, od kostki przy wejściu do miejsca na kosze. Kabel leży płytko (zwykle ok. 0,7 m), więc dołki kopać ręcznie i płytko, po wcześniejszym wytyczeniu kabla w terenie; przecina też przyłącze gazu.',c:'#4a6e36',z:'Ogród frontowy'},
@@ -352,7 +353,7 @@ for(const w of [27.5,34.5]){bx(w-.04,w+.04,10.66,10.74,0,.3,mF2(),'l_rab');const
 counts.l_rab=2;
 spots.forEach(p=>{p.visible=false;p.userData.I=4;nl.push(p);});
 const vn=document.getElementById('vnight');let night=false;
-function setNight(on){night=on;vn.setAttribute('aria-pressed',on);vn.textContent=on?'Dzień':'Noc';
+function setNight(on){night=on;vn.setAttribute('aria-pressed',on);vn.querySelector('span').textContent=on?'Wróć do widoku dziennego':'Pokaż oświetlenie nocą';
 scene.background=on?window._skyNight:window._skyDay;scene.fog.color.set(on?'#0d1424':'#dfe7ec').convertSRGBToLinear();
 sun.intensity=on?0.04:1.9;hemi.intensity=on?0.16:0.75;hemi.color.set(on?'#5a6f9c':'#d6e6ff').convertSRGBToLinear();
 nl.forEach(p=>{p.visible=on;p.intensity=on?p.userData.I:0;});lampG.color.set(on?'#fff6e8':'#c9ced2');if(!on)lampG.color.convertSRGBToLinear();warmG.color.set(on?'#ffe0b0':'#9a9ea2');if(!on)warmG.color.convertSRGBToLinear();
